@@ -30,7 +30,7 @@ Problem to solve:
   {
     id: 'lecture',
     name: 'University Lecture Derivation Prompt',
-    tagline: 'Clean multi-line aligned derivations with domain conditions, justifications, and LaTeX precision.',
+    tagline: 'Aligned multi-line derivations with domain notes and step justifications.',
     bestFor: 'Calculus, linear algebra, differential equations, undergraduate STEM notes',
     prompt: `Present a rigorous, textbook-style derivation for the problem below using NotebookMath structured format.
 
@@ -49,9 +49,9 @@ Problem:
   {
     id: 'scratchpad',
     name: 'Compact Scratchpad Prompt',
-    tagline: 'High-signal, minimal derivation lines with clean notation and zero fluff.',
+    tagline: 'Short, one-move-per-line derivations for quick review.',
     bestFor: 'Rapid exam review, self-testing, error-spotting, quick problem sets',
-    prompt: `Give me a concise, zero-fluff NotebookMath solution I can scan in 15 seconds.
+    prompt: `Give me a concise NotebookMath solution I can scan quickly.
 
 Requirements:
 - Keep headings: Problem:, Formula:, Steps:, Answer:.
@@ -68,7 +68,7 @@ Problem:
 export const MESSY_LLM_SAMPLES: Array<{ label: string; description: string; raw: string }> = [
   {
     label: 'Messy Definite Integral',
-    description: 'Triggers missing dx, ambiguous /, bare trig, and unaligned steps',
+    description: 'Missing dx, inline fractions, and unaligned steps',
     raw: `Sure! Let's solve this step by step:
 Problem: Evaluate \\int_0^1 (x^2 + 1/2x)
 Steps:
@@ -79,7 +79,7 @@ I = \\int_0^1 x^2 + \\int_0^1 1/2x // split integral
   },
   {
     label: 'Unformatted Kinematics (Physics)',
-    description: 'Missing Given/Formula structure, inline units, and unboxed answer',
+    description: 'Missing Given/Formula sections, prose units, and no final answer',
     raw: `Title: Braking Distance of a Car
 Problem: A car moving at 20 m/s decelerates uniformly at 4 m/s^2 until it stops. Find the stopping distance.
 Steps:
@@ -90,7 +90,7 @@ s = 50 // divide by 8`,
   },
   {
     label: 'Trig & Log Messy Output',
-    description: 'Bare sin/cos/ln names, missing domain constraint, unmatched \\left',
+    description: 'Bare sin/cos/ln names, inline ratios (d/dx, 1/sin x), and missing domain',
     raw: `Title: Derivative of Composite Log Function
 Problem: Find f'(x) for f(x) = ln(sin x)
 Formula: d/dx ln(u) = 1/u * du/dx

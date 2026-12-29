@@ -24,7 +24,7 @@
     "difficulty": "Intermediate",
     "preset": "lecture",
     "file": "calc-lhopital-limit.json",
-    "summary": "Resolve a 0/0 indeterminate form cleanly using L’Hôpital’s rule."
+    "summary": "Resolve a 0/0 indeterminate form using L’Hôpital’s rule."
   },
   {
     "id": "calc-chain-rule-ln",
@@ -33,7 +33,7 @@
     "difficulty": "Intermediate",
     "preset": "scratchpad",
     "file": "calc-chain-rule-ln.json",
-    "summary": "Differentiate a composite logarithmic-trigonometric function with explicit domain."
+    "summary": "Differentiate a composite log-trig function with an explicit domain."
   },
   {
     "id": "alg-quadratic-formula",
@@ -42,7 +42,7 @@
     "difficulty": "Foundation",
     "preset": "board",
     "file": "alg-quadratic-formula.json",
-    "summary": "Solve a quadratic equation systematically with explicit coefficients and discriminant."
+    "summary": "Solve a quadratic equation by listing coefficients and computing the discriminant."
   },
   {
     "id": "alg-completing-square",
@@ -51,7 +51,7 @@
     "difficulty": "Foundation",
     "preset": "board",
     "file": "alg-completing-square.json",
-    "summary": "Rewrite a quadratic function to reveal its vertex and minimum value."
+    "summary": "Rewrite a quadratic function to show its vertex and minimum value."
   },
   {
     "id": "alg-log-equation",
@@ -60,7 +60,7 @@
     "difficulty": "Intermediate",
     "preset": "board",
     "file": "alg-log-equation.json",
-    "summary": "Combine logarithms using product rule and verify solutions against the domain."
+    "summary": "Combine logarithms using the product rule and check solutions against the domain."
   },
   {
     "id": "phys-braking-distance",
@@ -78,7 +78,7 @@
     "difficulty": "Foundation",
     "preset": "board",
     "file": "phys-kinetic-energy.json",
-    "summary": "Calculate translational kinetic energy with formula-before-substitution discipline."
+    "summary": "Calculate translational kinetic energy, writing the formula before plugging in values."
   },
   {
     "id": "phys-ohms-law-parallel",
@@ -132,7 +132,7 @@
     "difficulty": "Intermediate",
     "preset": "lecture",
     "file": "trig-double-angle-proof.json",
-    "summary": "Reduce a trigonometric fraction cleanly using double-angle and Pythagorean identities."
+    "summary": "Reduce a trigonometric fraction using double-angle and Pythagorean identities."
   },
   {
     "id": "prob-bayes-medical-test",
@@ -159,6 +159,6 @@
     "difficulty": "Intermediate",
     "preset": "lecture",
     "file": "ode-separable-growth.json",
-    "summary": "Separate variables, integrate with explicit differentials, and apply initial condition."
+    "summary": "Separate variables, integrate with explicit differentials, and apply the initial condition."
   }
 ]

@@ -2,7 +2,7 @@
   "name": "notebookmath",
   "private": true,
   "version": "1.0.0",
-  "description": "Human-style math formatter and study-sheet studio. Zero-cost static app for Cloudflare Pages.",
+  "description": "Turn pasted AI math solutions into printable study sheets. Static app for Cloudflare Workers Static Assets.",
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -130,7 +130,7 @@ export function renderSheetHtml(doc: NotebookDocument, options: SheetRenderOptio
           ${
             doc.problem.trim()
               ? renderProblemContent(doc.problem)
-              : '<span style="color:var(--ink-muted);font-family:var(--font-ui);font-size:13px;">Paste a problem or messy LLM output on the left to render a structured sheet.</span>'
+              : '<span style="color:var(--ink-muted);font-family:var(--font-ui);font-size:13px;">Paste a problem or messy AI output in the editor to build a sheet.</span>'
           }
         </div>
       </section>
@@ -141,8 +141,8 @@ export function renderSheetHtml(doc: NotebookDocument, options: SheetRenderOptio
       ${answerHtml}
 
       <footer class="sheet-disclaimer">
-        <span><strong>Honesty note:</strong> Formatting &amp; notation lints check presentation only — they do not verify mathematical correctness.</span>
-        <span>NotebookMath · Local Browser Sheet</span>
+        <span><strong>Note:</strong> Notation checks catch formatting issues only. They do not verify math correctness.</span>
+        <span>NotebookMath · Saved in your browser</span>
       </footer>
     </article>
   `;

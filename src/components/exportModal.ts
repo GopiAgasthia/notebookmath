@@ -27,12 +27,12 @@ export function renderExportModalHtml(
     helperText = 'Compatible with Obsidian, Notion, GitHub, and Markdown math editors.';
   } else if (activeTab === 'json') {
     content = exportToJson(doc);
-    helperText = 'Portable NotebookMath schema backup. Re-import anytime with zero backend.';
+    helperText = 'Save a .json copy of this sheet and import it later in any browser.';
   } else {
     const hash = encodeDocumentToHash(doc);
     const base = `${window.location.origin}${window.location.pathname}`;
     content = `${base}${hash}`;
-    helperText = 'Client-side URL hash (contains the sheet directly in the fragment — never sent to a server). Avoid putting sensitive data in shared links.';
+    helperText = 'This link stores your sheet after # in the URL, so browsers do not send it to a server. Avoid putting private info in shared links.';
   }
 
   return `

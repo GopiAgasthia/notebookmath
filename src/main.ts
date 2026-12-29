@@ -285,7 +285,7 @@ function getLintSummary(warnings: LintWarning[]): { cls: string; label: string }
   const errors = warnings.filter((w) => w.severity === 'error').length;
   const warns = warnings.filter((w) => w.severity === 'warning').length;
   const infos = warnings.filter((w) => w.severity === 'info').length;
-  if (errors > 0) return { cls: 'has-errors', label: `${errors} error${errors > 1 ? 's' : ''} · ${warnings.length} lint${warnings.length > 1 ? 's' : ''}` };
+  if (errors > 0) return { cls: 'has-errors', label: `${errors} error${errors > 1 ? 's' : ''} · ${warnings.length} check${warnings.length > 1 ? 's' : ''}` };
   if (warns > 0) return { cls: 'has-warnings', label: `${warns} warning${warns > 1 ? 's' : ''} · ${warnings.length} total` };
   if (infos > 0) return { cls: '', label: `${infos} tip${infos > 1 ? 's' : ''}` };
   return { cls: 'is-clean', label: 'Notation clean' };
@@ -305,7 +305,7 @@ function renderLintItemsHtml(warnings: LintWarning[]): string {
     return `
       <div class="lint-empty">
         <strong>Clean notation</strong>
-        <p style="margin:6px 0 0;font-size:12px;">No formatting or notation lints triggered for the current preset.</p>
+        <p style="margin:6px 0 0;font-size:12px;">No notation checks triggered for the current preset.</p>
       </div>
     `;
   }
@@ -337,7 +337,7 @@ function renderHeaderHtml(): string {
         <div class="brand-mark" aria-hidden="true">∫</div>
         <div class="brand-text">
           <h1 class="brand-title">NotebookMath</h1>
-          <span class="brand-subtitle">Human-Style Math Formatter &amp; Study-Sheet Studio</span>
+          <span class="brand-subtitle">Printable math sheets from pasted AI output</span>
         </div>
       </div>
 
@@ -418,7 +418,7 @@ function renderStructuredEditorHtml(): string {
                 </div>`
                 )
                 .join('')
-            : `<span class="field-hint">State governing formulas before substitution.</span>`
+            : `<span class="field-hint">List the formulas you use before plugging in values.</span>`
         }
       </div>
     </div>
@@ -567,7 +567,7 @@ function renderStudioViewHtml(): string {
         </div>
 
         <div class="editor-footer-note">
-          <span>Saved locally in browser · 0 server calls</span>
+          <span>Saved in your browser · No account needed</span>
           <div style="display:flex;gap:6px;">
             <button type="button" class="btn btn-xs" id="btn-quick-latex">Copy LaTeX</button>
             <button type="button" class="btn btn-xs" id="btn-quick-md">Copy MD</button>
@@ -594,23 +594,23 @@ function renderStudioViewHtml(): string {
       ${
         state.lintOpen
           ? `
-          <aside class="lint-drawer no-print" aria-label="Notation Linter">
+          <aside class="lint-drawer no-print" aria-label="Notation Checks">
             <div class="lint-drawer-header">
-              <h2 class="lint-drawer-title">Notation Lints (${state.warnings.length})</h2>
+              <h2 class="lint-drawer-title">Notation Checks (${state.warnings.length})</h2>
               <div style="display:flex;align-items:center;gap:6px;">
                 ${
                   fixableCount > 0
                     ? `<button type="button" class="btn btn-xs btn-primary" id="btn-fix-all-safe">Fix All (${fixableCount})</button>`
                     : ''
                 }
-                <button type="button" class="icon-btn" id="btn-close-lint" aria-label="Close lint drawer">✕</button>
+                <button type="button" class="icon-btn" id="btn-close-lint" aria-label="Close notation checks">✕</button>
               </div>
             </div>
             <div class="lint-drawer-body" id="lint-drawer-body">
               ${renderLintItemsHtml(state.warnings)}
             </div>
             <div class="lint-disclaimer-box">
-              Style &amp; notation lints flag presentation ambiguities (<code>/</code>, missing <code>dx</code>, limits, domains). They never guarantee mathematical correctness.
+              Notation checks flag formatting issues (<code>/</code>, missing <code>dx</code>, limits, domains). They do not verify math correctness.
             </div>
           </aside>
         `
@@ -640,7 +640,7 @@ function renderExamplesViewHtml(): string {
         <div>
           <h2 class="page-title">Worked Example Library</h2>
           <p class="page-subtitle">
-            Static, zero-cost study sheets curated across calculus, algebra, physics, probability, and linear algebra. Open any sheet in Studio to tweak, self-test, or print cleanly to A4/Letter.
+            18 worked sheets across calculus, algebra, physics, probability, and linear algebra. Open any sheet in Studio to edit, hide answers, or print to A4/Letter.
           </p>
         </div>
         <button type="button" class="btn btn-sm ${state.hideAnswer ? 'is-toggled' : ''}" id="examples-toggle-answers">
@@ -708,9 +708,9 @@ function renderPromptsViewHtml(): string {
     <main class="page-container">
       <div class="page-hero">
         <div>
-          <h2 class="page-title">Notebook-Strict Prompt Packs</h2>
+          <h2 class="page-title">Prompt Packs</h2>
           <p class="page-subtitle">
-            Copy one of these prompts into any LLM (your own subscription or local model), then paste the output straight back into NotebookMath Studio to lint, align, and print at $0 server cost.
+            Copy a prompt into any AI chat, then paste the reply into Studio to align steps, check notation, and print.
           </p>
         </div>
       </div>
@@ -736,9 +736,9 @@ function renderPromptsViewHtml(): string {
 
       <section class="architecture-callout">
         <div>
-          <h3>Zero-Backend BYO-LLM Architecture (ADR-002)</h3>
+          <h3>Why you paste from your own AI</h3>
           <p>
-            NotebookMath intentionally avoids maintainer-funded AI proxies or required accounts. Your math problems, drafts, and notes stay strictly in <code>localStorage</code> inside your browser and deploy as static assets on Cloudflare Pages Free Tier. Use these copy-paste prompts with your preferred LLM, then bring the result back here for notebook-grade formatting and lint checks.
+            NotebookMath runs only in your browser with no accounts and no API keys. Run any of these prompts in ChatGPT, Claude, Gemini, or a local model, then paste the answer into Studio to format, check, and print.
           </p>
         </div>
         <button type="button" class="btn" id="prompts-go-studio">Back to Studio</button>
@@ -993,7 +993,7 @@ function bindEvents(): void {
         state.lintOpen = true;
         persistState();
         renderApp();
-        showToast(`Loaded "${sample.label}" — review lint drawer`);
+        showToast(`Loaded "${sample.label}". Review Notation Checks.`);
       });
     });
 

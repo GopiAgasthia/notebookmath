@@ -185,7 +185,7 @@ export function exportToMarkdown(doc: NotebookDocument): string {
     lines.push('');
   }
 
-  lines.push('> *Formatted with NotebookMath — style linting does not guarantee mathematical correctness.*');
+  lines.push('> *Formatted with NotebookMath. Notation checks do not verify mathematical correctness.*');
   return lines.join('\n');
 }
 

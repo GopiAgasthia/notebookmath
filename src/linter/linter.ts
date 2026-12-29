@@ -218,7 +218,7 @@ export function lintDocument(doc: NotebookDocument): LintWarning[] {
       rule: 'bare-function-name',
       severity: 'info',
       field: bareFnFields[0].field,
-      message: `Found unescaped math function names (e.g., sin, cos, ln, log) in ${bareFnFields.length} field(s). Use \\sin, \\cos, \\ln for upright academic typography.`,
+      message: `Found unescaped math function names (e.g., sin, cos, ln, log) in ${bareFnFields.length} field(s). Use \\sin, \\cos, \\ln so function names render upright instead of italic.`,
       snippet: bareFnFields[0].text,
       fix: {
         label: 'Escape all math functions',
@@ -381,7 +381,7 @@ export function lintDocument(doc: NotebookDocument): LintWarning[] {
       rule: 'prefer-exp-power',
       severity: 'info',
       field: expFields[0].field,
-      message: `Found \\exp(…) notation in ${expFields.length} field(s). Convert to e^{…} superscript notation for notebook-style readability.`,
+      message: `Found \\exp(…) notation in ${expFields.length} field(s). Write as e^{…} instead of \\exp(…) so exponents are easier to scan.`,
       snippet: expFields[0].text,
       fix: {
         label: 'Convert \\exp(…) to e^{…}',
