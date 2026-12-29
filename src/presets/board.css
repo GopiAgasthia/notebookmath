@@ -186,6 +186,8 @@
   border-radius: 4px;
   background: hsl(215, 58%, 97.5%);
   font-size: 19px;
+  max-width: 100%;
+  overflow-x: auto;
 }
 
 .preset-board .answer-units {

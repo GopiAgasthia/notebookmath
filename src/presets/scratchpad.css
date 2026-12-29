@@ -161,6 +161,8 @@
   border: 1.5px solid var(--accent-ink);
   border-radius: 4px;
   font-size: 16px;
+  max-width: 100%;
+  overflow-x: auto;
 }
 
 .preset-scratchpad .answer-units {

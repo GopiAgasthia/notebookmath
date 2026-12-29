@@ -165,6 +165,8 @@
   border: 1.5px solid var(--ink-primary);
   background: #fff;
   font-size: 19px;
+  max-width: 100%;
+  overflow-x: auto;
 }
 
 .preset-lecture .answer-units {
