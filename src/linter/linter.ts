@@ -15,32 +15,76 @@ function countBraces(expr: string): { open: number; close: number } {
   return { open, close };
 }
 
-function replaceBareMathFunctions(expr: string): string {
-  // Replace bare sin/cos/tan/sec/csc/cot/ln/log/lim not preceded by backslash or letter
-  return expr.replace(/(?<![\\a-zA-Z])(sin|cos|tan|sec|csc|cot|arcsin|arccos|arctan|ln|log|lim)(?=\s*[\(\^_a-zA-Z0-9])/g, '\\$1');
+const MATH_FN_NAMES = 'arcsin|arccos|arctan|sinh|cosh|tanh|sin|cos|tan|sec|csc|cot|ln|log|lim';
+const BARE_FN_RE = new RegExp(
+  `(\\\\text\\{[^}]*\\})|(?<![\\\\a-zA-Z])(${MATH_FN_NAMES})(?=\\s*[\\(\\^_\\\\a-zA-Z0-9])`,
+  'g'
+);
+
+const SUP_SUB_ATOM = '(?:_(?:\\{[^}]+\\}|[a-zA-Z0-9]))?(?:\\^(?:\\{[^}]+\\}|[a-zA-Z0-9]))?';
+const DIFF_ATOM = `d(?:\\^(?:\\{[^}]+\\}|\\d))?[a-zA-Z](?:\\^\\d)?|\\\\partial\\s*[a-zA-Z]`;
+const FN_ATOM = `\\\\?(?:${MATH_FN_NAMES})(?:\\^(?:\\{[^}]+\\}|[a-zA-Z0-9]))?\\s*(?:\\([^()]*\\)|[a-zA-Z0-9]${SUP_SUB_ATOM})`;
+const SIMPLE_ATOM = `\\([^()]+\\)|${FN_ATOM}|${DIFF_ATOM}|[0-9]*[a-zA-Z]${SUP_SUB_ATOM}|[0-9]+`;
+
+const SLASH_RE = new RegExp(
+  `(https?:\\/\\/[^\\s]+|\\\\text\\{[^}]*\\})|(?<![\\\\\\w^])(${SIMPLE_ATOM})\\s*\\/\\s*(${SIMPLE_ATOM})(?![a-zA-Z])`,
+  'g'
+);
+
+const PROSE_UNIT_RATIO_RE =
+  /^(?:k?m|cm|mm|ft|in|mi|rad|rev|deg|J|N|W|Pa|C|kg|g|mol|L|mL)\s*\/\s*(?:s|min|hr?|m|cm|kg|g|L|mol)(?:\^[0-9]+)?$/;
+
+function hasProseWords(expr: string): boolean {
+  const stripped = expr
+    .replace(/\\text\{[^}]*\}/g, ' ')
+    .replace(/\\[a-zA-Z]+/g, ' ');
+  const mathWords = new Set(['sin', 'cos', 'tan', 'sec', 'csc', 'cot', 'arcsin', 'arccos', 'arctan', 'sinh', 'cosh', 'tanh', 'log', 'lim', 'exp', 'for', 'and']);
+  const words = (stripped.match(/\b[a-zA-Z]{4,}\b/g) || []).filter(
+    (w) => !mathWords.has(w.toLowerCase())
+  );
+  return words.length >= 2;
 }
 
-function findAmbiguousSlash(expr: string): RegExpMatchArray | null {
-  // Ignore URLs, comments, and \frac
-  if (/https?:\/\//.test(expr)) return null;
-  // Detect patterns like 1/2x, x^3/3, 1/4x^2, (x+1)/(x-1), 3/4t
-  return expr.match(
-    /(?<![\\\w^])(\([^)]+\)|[0-9]*[a-zA-Z](?:_(?:\{[^}]+\}|\w))?(?:\^(?:\{[^}]+\}|\w))?|[0-9]+)\s*\/\s*(\([^)]+\)|[0-9]*[a-zA-Z](?:_(?:\{[^}]+\}|\w))?(?:\^(?:\{[^}]+\}|\w))?|[0-9]+)/
-  );
+function replaceBareMathFunctions(expr: string): string {
+  // Replace bare sin/cos/tan/sec/csc/cot/ln/log/lim outside \text{...}, including before \frac
+  return expr.replace(BARE_FN_RE, (full, textBlock: string | undefined, fn: string | undefined) => {
+    if (textBlock) return textBlock;
+    return fn ? `\\${fn}` : full;
+  });
+}
+
+function normalizeFracPart(part: string): string {
+  const unwrapped = part.trim().replace(/^\((.+)\)$/, '$1');
+  return replaceBareMathFunctions(unwrapped);
 }
 
 function suggestFracFix(expr: string): string {
-  // Skip rewriting inside \text{...} (e.g., m/s)
+  const prose = hasProseWords(expr);
   return expr.replace(
-    /(\\text\{[^}]*\})|(?<![\\\w^])(\([^)]+\)|[0-9]*[a-zA-Z](?:_(?:\{[^}]+\}|\w))?(?:\^(?:\{[^}]+\}|\w))?|[0-9]+)\s*\/\s*(\([^)]+\)|[0-9]*[a-zA-Z](?:_(?:\{[^}]+\}|\w))?(?:\^(?:\{[^}]+\}|\w))?|[0-9]+)/g,
-    (full, textBlock: string | undefined, num: string | undefined, den: string | undefined) => {
-      if (textBlock) return textBlock;
+    SLASH_RE,
+    (full, skipped: string | undefined, num: string | undefined, den: string | undefined) => {
+      if (skipped) return skipped;
       if (!num || !den) return full;
-      const cleanNum = num.replace(/^\((.+)\)$/, '$1');
-      const cleanDen = den.replace(/^\((.+)\)$/, '$1');
-      return `\\frac{${cleanNum}}{${cleanDen}}`;
+      // Preserve common unit rates inside plain prose (e.g., "moving at 20 m/s decelerates at 4 m/s^2")
+      if (prose && PROSE_UNIT_RATIO_RE.test(full.trim())) {
+        return full;
+      }
+      return `\\frac{${normalizeFracPart(num)}}{${normalizeFracPart(den)}}`;
     }
   );
+}
+
+function findAmbiguousSlash(expr: string): string | null {
+  const prose = hasProseWords(expr);
+  SLASH_RE.lastIndex = 0;
+  let m: RegExpExecArray | null;
+  while ((m = SLASH_RE.exec(expr)) !== null) {
+    if (m[1]) continue; // URL or \text{...}
+    const candidate = m[0].trim();
+    if (prose && PROSE_UNIT_RATIO_RE.test(candidate)) continue;
+    return candidate;
+  }
+  return null;
 }
 
 function hasMissingDifferential(expr: string): boolean {
@@ -163,28 +207,8 @@ export function lintDocument(doc: NotebookDocument): LintWarning[] {
     }
   }
 
-  // 4. Ambiguous inline `/` division
-  for (const item of fieldsToScan) {
-    if (!item.text) continue;
-    // Skip simple unit strings or prose notes
-    const m = findAmbiguousSlash(item.text);
-    if (m && !/\\text\{[^}]*\//.test(item.text)) {
-      warnings.push({
-        id: nextId('ambiguous-slash'),
-        rule: 'ambiguous-slash',
-        severity: 'warning',
-        field: item.field,
-        message: `Ambiguous inline division "${m[0].trim()}" in ${item.field}. Prefer explicit \\frac{num}{den} notation.`,
-        snippet: m[0].trim(),
-        fix: {
-          label: 'Convert "/" to \\frac{…}{…}',
-          apply: (d) => patchField(d, item.field, suggestFracFix),
-        },
-      });
-    }
-  }
-
-  // 5. Bare trig/log function names (sin x -> \sin x)
+  // 4. Bare trig/log function names (sin x -> \sin x) — run BEFORE fraction rewrite
+  // so trig/log commands stay intact when converting ratios like 1/sin x -> \frac{1}{\sin x}.
   const bareFnFields = fieldsToScan.filter(
     (item) => item.text && replaceBareMathFunctions(item.text) !== item.text
   );
@@ -201,6 +225,26 @@ export function lintDocument(doc: NotebookDocument): LintWarning[] {
         apply: (d) => mapAllExprs(d, replaceBareMathFunctions),
       },
     });
+  }
+
+  // 5. Ambiguous inline `/` division
+  for (const item of fieldsToScan) {
+    if (!item.text) continue;
+    const hit = findAmbiguousSlash(item.text);
+    if (hit && suggestFracFix(item.text) !== item.text) {
+      warnings.push({
+        id: nextId('ambiguous-slash'),
+        rule: 'ambiguous-slash',
+        severity: 'warning',
+        field: item.field,
+        message: `Ambiguous inline division "${hit}" in ${item.field}. Prefer explicit \\frac{num}{den} notation.`,
+        snippet: hit,
+        fix: {
+          label: 'Convert "/" to \\frac{…}{…}',
+          apply: (d) => patchField(d, item.field, suggestFracFix),
+        },
+      });
+    }
   }
 
   // 6. Unstated domain check (\sqrt, \ln, denominator with variable)

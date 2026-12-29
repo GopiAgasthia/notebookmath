@@ -9,7 +9,9 @@ import {
   exportToMarkdown,
 } from '../src/exporter/exporters';
 import { convertExpToPower } from '../src/utils/mathFormat';
-import { renderMathHtml } from '../src/utils/katexRender';
+import { renderMathHtml, renderMixedTextHtml } from '../src/utils/katexRender';
+import { renderProblemSmart, renderSheetHtml } from '../src/components/sheetRenderer';
+import { MESSY_LLM_SAMPLES } from '../src/utils/prompts';
 
 describe('Delimiter Normalizer', () => {
   it('converts \\[...\\] and \\(...\\) cleanly with no warnings when balanced', () => {
@@ -253,4 +255,191 @@ describe('Exponential superscript conversion', () => {
     expect(lintDocument(fixed).some((w) => w.rule === 'prefer-exp-power')).toBe(false);
   });
 });
+
+describe('Fraction, Function & Rendering Regressions', () => {
+  const applySafeFixes = (raw: string, preset: 'board' | 'lecture' | 'scratchpad' = 'scratchpad') => {
+    let doc = parseDocumentInput(raw, preset).document;
+    for (let pass = 0; pass < 25; pass++) {
+      const fixable = lintDocument(doc).find(
+        (w) =>
+          w.fix &&
+          w.rule !== 'missing-given' &&
+          w.rule !== 'missing-formula' &&
+          w.rule !== 'unboxed-answer'
+      );
+      if (!fixable?.fix) break;
+      doc = fixable.fix.apply(doc);
+    }
+    return doc;
+  };
+
+  it('fixes Trig & Log Messy Output without slicing d/dx, du/dx, sin, or cos', () => {
+    const sample = MESSY_LLM_SAMPLES.find((s) => s.label === 'Trig & Log Messy Output');
+    expect(sample).toBeDefined();
+    const fixed = applySafeFixes(sample!.raw, 'scratchpad');
+
+    expect(fixed.problem).toBe("Find f'(x) for f(x) = \\ln(\\sin x)");
+    expect(fixed.formulas[0]).toBe('\\frac{d}{dx} \\ln(u) = \\frac{1}{u} * \\frac{du}{dx}');
+    expect(fixed.steps[0].rhs).toBe('\\frac{1}{\\sin x} * \\cos x');
+    expect(fixed.steps[1].rhs).toBe('\\frac{\\cos x}{\\sin x}');
+    expect(fixed.steps[2].rhs).toBe('\\cot x');
+    expect(fixed.answer).toBe('\\cot x');
+
+    const remaining = lintDocument(fixed).map((w) => w.rule);
+    expect(remaining).not.toContain('ambiguous-slash');
+    expect(remaining).not.toContain('bare-function-name');
+  });
+
+  it('converts differentials and trig ratios cleanly even when bare-function-name runs first or alone', () => {
+    const parsed = parseDocumentInput(
+      'Formula: dy/dt + d^2y/dx^2\nSteps:\n1/sin x * cos x\ncos x / sin x\n(x+1)/(x-1)\n1/\\sin x',
+      'lecture'
+    );
+    const warnings = lintDocument(parsed.document);
+    // bare-function-name should precede ambiguous-slash
+    const fnIdx = warnings.findIndex((w) => w.rule === 'bare-function-name');
+    const slashIdx = warnings.findIndex((w) => w.rule === 'ambiguous-slash');
+    expect(fnIdx).toBeGreaterThanOrEqual(0);
+    expect(slashIdx).toBeGreaterThan(fnIdx);
+
+    const fixed = applySafeFixes(
+      'Formula: dy/dt + d^2y/dx^2\nSteps:\n1/sin x * cos x\ncos x / sin x\n(x+1)/(x-1)\n1/\\sin x',
+      'lecture'
+    );
+    expect(fixed.formulas[0]).toBe('\\frac{dy}{dt} + \\frac{d^2y}{dx^2}');
+    expect(fixed.steps[0].rhs).toBe('\\frac{1}{\\sin x} * \\cos x');
+    expect(fixed.steps[1].rhs).toBe('\\frac{\\cos x}{\\sin x}');
+    expect(fixed.steps[2].rhs).toBe('\\frac{x+1}{x-1}');
+    expect(fixed.steps[3].rhs).toBe('\\frac{1}{\\sin x}');
+  });
+
+  it('escapes bare trig name before \\frac while leaving \\text{...} untouched', () => {
+    const parsed = parseDocumentInput('Problem: cos \\frac{x}{\\sin x} + \\text{sin wave}', 'lecture');
+    const fnWarn = lintDocument(parsed.document).find((w) => w.rule === 'bare-function-name');
+    expect(fnWarn).toBeDefined();
+    const fixed = fnWarn!.fix!.apply(parsed.document);
+    expect(fixed.problem).toBe('\\cos \\frac{x}{\\sin x} + \\text{sin wave}');
+  });
+
+  it('does not rewrite physics prose units like m/s or m/s^2 into \\frac', () => {
+    const sample = MESSY_LLM_SAMPLES.find((s) => s.label === 'Unformatted Kinematics (Physics)');
+    expect(sample).toBeDefined();
+    const fixed = applySafeFixes(sample!.raw, 'scratchpad');
+    expect(fixed.problem).toContain('20 m/s');
+    expect(fixed.problem).toContain('4 m/s^2');
+    expect(fixed.problem).not.toContain('\\frac{m}{s}');
+  });
+
+  it('still flags and fixes math fractions in a field that also contains \\text{m/s}', () => {
+    const parsed = parseDocumentInput('Problem: v = 1/2x \\text{ m/s}', 'scratchpad');
+    const slashWarn = lintDocument(parsed.document).find((w) => w.rule === 'ambiguous-slash');
+    expect(slashWarn).toBeDefined();
+    const fixed = slashWarn!.fix!.apply(parsed.document);
+    expect(fixed.problem).toBe('v = \\frac{1}{2x} \\text{ m/s}');
+  });
+
+  it('keeps prose spaces in mixed problems like "Find f\'(x) for f(x) = \\ln(\\sin x)"', () => {
+    const html = renderProblemSmart("Find f'(x) for f(x) = \\ln(\\sin x)", true);
+    expect(html).toContain('Find f&#39;(x) for f(x) = ');
+    expect(html).toContain('class="katex"');
+  });
+
+  it('does not swallow trailing English prose into KaTeX math mode', () => {
+    const html = renderProblemSmart(
+      'A car moving at 20 \\frac{m}{s} decelerates uniformly at 4 \\frac{m}{s^2} until it stops.',
+      true
+    );
+    expect(html).toContain('decelerates uniformly at');
+    expect(html).not.toContain('deceleratesuniformlyat');
+  });
+
+  it('keeps inline prose separate from LaTeX in renderMixedTextHtml', () => {
+    const html = renderMixedTextHtml("Find f'(x) for f(x) = \\ln(\\sin x)");
+    expect(html).toContain('Find f&#39;(x) for f(x) = ');
+    expect(html).toContain('class="katex"');
+  });
+});
+
+describe('Security Hardening', () => {
+  const toBase64Url = (obj: unknown): string => {
+    const bytes = new TextEncoder().encode(JSON.stringify(obj));
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  };
+
+  it('sanitizes untrusted preset and malformed fields in URL hash decoding', () => {
+    const malicious = {
+      id: 'evil',
+      preset: '" onclick="alert(1)',
+      title: 'Test',
+      problem: 'x=1',
+      given: ['ok', 123, null],
+      formulas: ['a=b', { bad: true }],
+      steps: [{ lhs: 'x', align: '=', rhs: '1', note: 'n' }, null, { rhs: 42 }],
+      answer: '1',
+      units: { bad: true },
+      warnings: [{ bad: true }],
+    };
+    const decoded = decodeDocumentFromHash(`#sheet=${toBase64Url(malicious)}`);
+    expect(decoded).not.toBeNull();
+    expect(decoded!.preset).toBe('board');
+    expect(decoded!.given).toEqual(['ok']);
+    expect(decoded!.formulas).toEqual(['a=b']);
+    expect(decoded!.steps).toHaveLength(2);
+    expect(decoded!.steps[1].rhs).toBe('42');
+    expect(decoded!.units).toBeNull();
+    expect(decoded!.warnings).toEqual([]);
+  });
+
+  it('rejects oversized URL hash payloads', () => {
+    const oversized = { title: 'Big', problem: 'x'.repeat(140_000), steps: [] };
+    expect(decodeDocumentFromHash(`#sheet=${toBase64Url(oversized)}`)).toBeNull();
+  });
+
+  it('never interpolates raw crafted preset into HTML attributes', () => {
+    const html = renderSheetHtml(
+      {
+        id: 'x',
+        preset: '" onclick="alert(1)' as unknown as 'board',
+        title: 'Safe',
+        problem: 'x = 1',
+        given: [],
+        formulas: [],
+        steps: [],
+        answer: '1',
+        units: null,
+        warnings: [],
+      },
+      { hideAnswer: false, hideSteps: false, paperSize: 'A4' }
+    );
+    expect(html).not.toContain('onclick="alert(1)"');
+    expect(html).toContain('data-preset="board"');
+  });
+
+  it('escapes dangerous LaTeX characters in title, note, and units on export', () => {
+    const parsed = parseDocumentInput(
+      `Title: Evil \\write18{id} $x$ ^ ~ % & # _
+Problem: x = 1
+Steps:
+x = 1 // \\input{/etc/passwd}
+Answer: 1
+Units: m\\text{x}`,
+      'board'
+    ).document;
+    const tex = exportToLatex(parsed, false);
+    expect(tex).not.toContain('\\write18{id}');
+    expect(tex).not.toContain('\\input{/etc/passwd}');
+    expect(tex).toContain('\\textbackslash{}write18\\{id\\}');
+    expect(tex).toContain('\\textbackslash{}input\\{/etc/passwd\\}');
+    expect(tex).toContain('\\$x\\$');
+  });
+
+  it('caps KaTeX macro expansion to prevent DoS', () => {
+    const bomb = '\\def\\a{\\a\\a}\\a';
+    const html = renderMathHtml(bomb);
+    expect(html).toContain('math-fallback');
+  });
+});
+
 

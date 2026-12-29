@@ -15,8 +15,13 @@ const PRESET_META: Record<NotebookDocument['preset'], { kicker: string; label: s
   scratchpad: { kicker: 'Scratchpad', label: 'Compact Scratchpad' },
 };
 
+function safePresetId(preset: string): NotebookDocument['preset'] {
+  return preset === 'board' || preset === 'lecture' || preset === 'scratchpad' ? preset : 'board';
+}
+
 export function renderSheetHtml(doc: NotebookDocument, options: SheetRenderOptions): string {
-  const meta = PRESET_META[doc.preset] ?? PRESET_META.board;
+  const safePreset = safePresetId(doc.preset);
+  const meta = PRESET_META[safePreset];
   const answerHidden = options.hideAnswer && !options.revealAnswerOverride;
   const stepsHidden = options.hideSteps && !options.revealStepsOverride;
 
@@ -108,7 +113,7 @@ export function renderSheetHtml(doc: NotebookDocument, options: SheetRenderOptio
   ].filter(Boolean);
 
   return `
-    <article class="sheet-surface preset-${doc.preset}" data-preset="${doc.preset}">
+    <article class="sheet-surface preset-${safePreset}" data-preset="${safePreset}">
       <header class="sheet-header">
         <div>
           <div class="sheet-kicker">${escapeHtml(meta.kicker)}</div>
@@ -150,16 +155,10 @@ export function renderProblemSmart(problem: string, displayMode = false): string
     return renderMixedTextHtml(trimmed);
   }
   const withoutCmds = trimmed.replace(/\\[a-zA-Z]+/g, ' ');
-  const proseWords = withoutCmds.match(/\b[a-zA-Z]{3,}\b/g) || [];
-  if (proseWords.length >= 2 && /\\[a-zA-Z]+/.test(trimmed)) {
-    // Wrap trailing math starting at the first backslash command (e.g. "Evaluate \int_0^1 ...")
-    const match = trimmed.match(/^([A-Za-z][A-Za-z0-9\s,'\-:]{2,}?)\s+(\\[a-zA-Z][\s\S]*)$/);
-    if (match) {
-      return `${escapeHtml(match[1])} ${renderMathHtml(match[2], false)}`;
-    }
-    return renderMixedTextHtml(trimmed);
-  }
-  if (proseWords.length >= 3) {
+  const proseWords = withoutCmds.match(/\b[a-zA-Z]{2,}\b/g) || [];
+  const mathTokens = new Set(['dx', 'dy', 'dt', 'du', 'dz', 'sin', 'cos', 'tan', 'sec', 'csc', 'cot', 'ln', 'log', 'lim', 'exp', 'mod']);
+  const englishWords = proseWords.filter((w) => !mathTokens.has(w.toLowerCase()));
+  if (englishWords.length >= 2) {
     return renderMixedTextHtml(trimmed);
   }
   return renderMathHtml(trimmed, displayMode);
