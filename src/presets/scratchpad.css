@@ -9,58 +9,64 @@
 
 .preset-scratchpad .sheet-header {
   border-bottom: 1px dashed hsl(36, 16%, 72%);
-  padding-bottom: 10px;
-  margin-bottom: 14px;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
   display: flex;
-  align-items: baseline;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
 }
 
 .preset-scratchpad .sheet-kicker {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--ink-muted);
-  display: inline;
-  margin-right: 10px;
-}
-
-.preset-scratchpad .sheet-title {
-  margin: 0;
-  display: inline;
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.preset-scratchpad .sheet-meta-right {
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 10.5px;
-  color: var(--ink-muted);
-  white-space: nowrap;
-}
-
-.preset-scratchpad .sheet-section {
-  margin-bottom: 12px;
-}
-
-.preset-scratchpad .section-label {
-  font-family: var(--font-mono);
-  font-size: 10px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--accent-ink);
+  display: block;
   margin-bottom: 4px;
+}
+
+.preset-scratchpad .sheet-title {
+  margin: 0;
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+}
+
+.preset-scratchpad .sheet-meta-right {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  padding-top: 2px;
+}
+
+.preset-scratchpad .sheet-section {
+  margin-bottom: 16px;
+}
+
+.preset-scratchpad .section-label {
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent-ink);
+  margin-bottom: 6px;
 }
 
 .preset-scratchpad .problem-box {
   font-size: 15px;
-  padding: 6px 10px;
-  background: hsl(38, 26%, 95%);
-  border-radius: 4px;
+  line-height: 1.55;
+  padding: 10px 14px;
+  background: hsl(38, 26%, 95.5%);
+  border: 1px solid var(--ink-rule);
+  border-radius: 6px;
   overflow-x: auto;
 }
 
@@ -70,8 +76,8 @@
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 12px;
-  font-size: 12.5px;
+  gap: 6px 14px;
+  font-size: 13px;
   color: var(--ink-secondary);
 }
 
@@ -82,21 +88,26 @@
 }
 
 .preset-scratchpad .domain-note {
-  margin-top: 4px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--ink-muted);
+  margin-top: 6px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  color: var(--ink-secondary);
 }
 
 .preset-scratchpad .formula-box {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 20px;
-  padding: 6px 10px;
-  background: hsl(215, 42%, 96%);
-  border-radius: 4px;
-  font-size: 14px;
+  gap: 10px 20px;
+  padding: 12px 14px;
+  background: hsl(215, 48%, 96.5%);
+  border: 1px solid hsl(215, 36%, 86%);
+  border-radius: 6px;
+  font-size: 14.5px;
   overflow-x: auto;
+}
+
+.preset-scratchpad .formula-item {
+  width: 100%;
 }
 
 .preset-scratchpad .steps-table {
@@ -105,21 +116,31 @@
   font-size: 14.5px;
 }
 
+.preset-scratchpad .steps-table tr {
+  border-bottom: 1px solid hsl(36, 18%, 92%);
+}
+
+.preset-scratchpad .steps-table tr:last-child {
+  border-bottom: 0;
+}
+
 .preset-scratchpad .steps-table td {
-  padding: 4px 3px;
+  padding: 8px 4px;
   vertical-align: middle;
 }
 
 .preset-scratchpad .col-num {
-  width: 22px;
-  font-family: var(--font-mono);
-  font-size: 10px;
+  width: 24px;
+  font-family: var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  font-weight: 600;
   color: var(--ink-muted);
 }
 
 .preset-scratchpad .col-lhs {
   text-align: right;
-  padding-right: 4px;
+  padding-right: 6px;
   white-space: nowrap;
 }
 
@@ -131,42 +152,59 @@
 
 .preset-scratchpad .col-rhs {
   text-align: left;
-  padding-left: 4px;
+  padding-left: 6px;
 }
 
 .preset-scratchpad .col-note {
-  width: 30%;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
+  width: 32%;
+  font-family: var(--font-ui);
+  font-size: 11.5px;
   color: var(--ink-muted);
   text-align: right;
-  padding-left: 10px;
+  padding-left: 12px;
 }
 
 .preset-scratchpad .answer-section {
-  margin-top: 14px;
-  padding-top: 10px;
+  margin-top: 16px;
+  padding-top: 12px;
   border-top: 1px dashed hsl(36, 16%, 72%);
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .preset-scratchpad .answer-box {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 14px;
-  background: hsl(215, 58%, 94%);
+  padding: 8px 16px;
+  background: hsl(215, 58%, 95%);
   border: 1.5px solid var(--accent-ink);
-  border-radius: 4px;
+  border-radius: 6px;
   font-size: 16px;
   max-width: 100%;
   overflow-x: auto;
 }
 
 .preset-scratchpad .answer-units {
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 12px;
+  font-weight: 600;
   color: var(--accent-ink);
+}
+
+@media (max-width: 640px) {
+  .sheet-surface.preset-scratchpad {
+    padding: 20px 16px 18px;
+  }
+  .preset-scratchpad .steps-table td {
+    padding: 7px 3px;
+  }
+  .preset-scratchpad .col-note {
+    font-size: 10.5px;
+    width: auto;
+    max-width: 96px;
+    padding-left: 8px;
+  }
 }

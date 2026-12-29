@@ -112,8 +112,9 @@
 
 .preset-lecture .col-num {
   width: 30px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-family: var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
   color: var(--ink-muted);
   text-align: left;
 }
