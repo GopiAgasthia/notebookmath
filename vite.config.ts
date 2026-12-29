@@ -6,10 +6,15 @@ export default defineConfig({
     outDir: 'dist',
     assetsDir: 'assets',
     sourcemap: false,
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        manualChunks: {
-          katex: ['katex'],
+        codeSplitting: {
+          groups: [
+            {
+              name: 'katex',
+              test: /[\\/]node_modules[\\/]katex[\\/]/,
+            },
+          ],
         },
       },
     },
