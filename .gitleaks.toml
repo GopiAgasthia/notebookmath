@@ -1,0 +1,12 @@
+title = "NotebookMath Gitleaks Configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Ignore lockfile integrity hashes and generated build output"
+paths = [
+  '''^package-lock\.json$''',
+  '''^dist/''',
+  '''^node_modules/''',
+]
