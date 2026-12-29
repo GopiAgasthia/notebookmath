@@ -1,8 +1,15 @@
 name = "notebookmath"
-compatibility_date = "2026-12-01"
-pages_build_output_dir = "dist"
+compatibility_date = "2026-12-29"
 
-# Zero-cost static deployment on Cloudflare Pages Free Tier.
+# Zero-cost static deployment on Cloudflare Workers Static Assets.
 # Deploy with:
 #   npm run build
-#   npx wrangler pages deploy dist --project-name=notebookmath
+#   npx wrangler deploy
+[assets]
+directory = "./dist"
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true

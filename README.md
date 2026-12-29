@@ -25,13 +25,13 @@ npm test          # Run Vitest unit & fixture tests
 npm run build     # Type-check and build static dist/
 ```
 
-## Deploy to Cloudflare Pages (Free Tier)
+## Deploy to Cloudflare Workers (Free Tier)
 
 ```bash
 npm run build
-npx wrangler pages deploy dist --project-name=notebookmath
+npx wrangler deploy
 ```
 
-Or connect the GitHub repository in Cloudflare Pages with:
+Or connect the GitHub repository in Cloudflare Workers Builds with:
 - **Build command:** `npm run build`
-- **Build output directory:** `dist`
+- **Deploy command:** `npx wrangler deploy`
