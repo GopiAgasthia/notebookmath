@@ -1,0 +1,8 @@
+name = "notebookmath"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "dist"
+
+# Zero-cost static deployment on Cloudflare Pages Free Tier.
+# Deploy with:
+#   npm run build
+#   npx wrangler pages deploy dist --project-name=notebookmath

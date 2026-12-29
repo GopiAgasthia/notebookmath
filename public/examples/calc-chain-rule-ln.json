@@ -1,0 +1,40 @@
+{
+  "id": "calc-chain-rule-ln",
+  "preset": "scratchpad",
+  "subject": "Calculus",
+  "difficulty": "Intermediate",
+  "title": "Derivative of ln(sin x)",
+  "summary": "Differentiate a composite logarithmic-trigonometric function with explicit domain.",
+  "problem": "\\frac{d}{dx}\\left[\\ln(\\sin x)\\right]",
+  "given": [
+    "Outer function: $\\ln(u)$",
+    "Inner function: $u = \\sin x$"
+  ],
+  "formulas": [
+    "\\frac{d}{dx}[\\ln(u)] = \\frac{1}{u} \\cdot \\frac{du}{dx}"
+  ],
+  "steps": [
+    {
+      "align": "=",
+      "lhs": "f'(x)",
+      "rhs": "\\frac{1}{\\sin x} \\cdot \\cos x",
+      "note": "Apply chain rule"
+    },
+    {
+      "align": "=",
+      "lhs": "",
+      "rhs": "\\frac{\\cos x}{\\sin x}",
+      "note": "Combine fraction"
+    },
+    {
+      "align": "=",
+      "lhs": "",
+      "rhs": "\\cot x",
+      "note": "Quotient identity"
+    }
+  ],
+  "answer": "\\cot x",
+  "units": null,
+  "domain": "\\sin x > 0",
+  "warnings": []
+}

@@ -1,0 +1,40 @@
+{
+  "id": "calc-integration-by-parts",
+  "preset": "lecture",
+  "subject": "Calculus",
+  "difficulty": "Intermediate",
+  "title": "Integration by Parts: x eˣ",
+  "summary": "Compute an antiderivative using LIATE choice for u and dv.",
+  "problem": "\\int x e^x \\, dx",
+  "given": [
+    "Let $u = x$ so $du = dx$",
+    "Let $dv = e^x \\, dx$ so $v = e^x$"
+  ],
+  "formulas": [
+    "\\int u \\, dv = uv - \\int v \\, du"
+  ],
+  "steps": [
+    {
+      "align": "=",
+      "lhs": "I",
+      "rhs": "x e^x - \\int e^x \\, dx",
+      "note": "Substitute u, v, du"
+    },
+    {
+      "align": "=",
+      "lhs": "",
+      "rhs": "x e^x - e^x + C",
+      "note": "Integrate e^x"
+    },
+    {
+      "align": "=",
+      "lhs": "",
+      "rhs": "e^x (x - 1) + C",
+      "note": "Factor common e^x"
+    }
+  ],
+  "answer": "e^x(x - 1) + C",
+  "units": null,
+  "domain": null,
+  "warnings": []
+}

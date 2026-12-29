@@ -1,0 +1,41 @@
+{
+  "id": "series-arithmetic-sum",
+  "preset": "board",
+  "subject": "Series",
+  "difficulty": "Foundation",
+  "title": "Sum of First n Natural Numbers",
+  "summary": "Evaluate a finite arithmetic summation using Gauss’s closed-form formula.",
+  "problem": "\\sum_{k=1}^{100} k",
+  "given": [
+    "First term: $a_1 = 1$",
+    "Last term: $a_n = 100$",
+    "Number of terms: $n = 100$"
+  ],
+  "formulas": [
+    "\\sum_{k=1}^{n} k = \\frac{n(n+1)}{2}"
+  ],
+  "steps": [
+    {
+      "align": "=",
+      "lhs": "S_{100}",
+      "rhs": "\\frac{100(100 + 1)}{2}",
+      "note": "Substitute n = 100"
+    },
+    {
+      "align": "=",
+      "lhs": "",
+      "rhs": "50 \\times 101",
+      "note": "Simplify 100 / 2"
+    },
+    {
+      "align": "=",
+      "lhs": "",
+      "rhs": "5050",
+      "note": "Multiply"
+    }
+  ],
+  "answer": "5050",
+  "units": null,
+  "domain": null,
+  "warnings": []
+}

@@ -1,0 +1,40 @@
+{
+  "id": "phys-ohms-law-parallel",
+  "preset": "scratchpad",
+  "subject": "Physics",
+  "difficulty": "Foundation",
+  "title": "Equivalent Resistance in Parallel",
+  "summary": "Find total resistance and circuit current for two parallel resistors.",
+  "problem": "Find the equivalent resistance of a $6\\,\\Omega$ and $12\\,\\Omega$ resistor connected in parallel.",
+  "given": [
+    "$R_1 = 6\\,\\Omega$",
+    "$R_2 = 12\\,\\Omega$"
+  ],
+  "formulas": [
+    "\\frac{1}{R_{\\text{eq}}} = \\frac{1}{R_1} + \\frac{1}{R_2}"
+  ],
+  "steps": [
+    {
+      "align": "=",
+      "lhs": "\\frac{1}{R_{\\text{eq}}}",
+      "rhs": "\\frac{1}{6} + \\frac{1}{12}",
+      "note": "Substitute resistor values"
+    },
+    {
+      "align": "=",
+      "lhs": "",
+      "rhs": "\\frac{2 + 1}{12} = \\frac{3}{12}",
+      "note": "Common denominator 12"
+    },
+    {
+      "align": "=",
+      "lhs": "R_{\\text{eq}}",
+      "rhs": "\\frac{12}{3} = 4",
+      "note": "Take reciprocal"
+    }
+  ],
+  "answer": "4",
+  "units": "Ω",
+  "domain": null,
+  "warnings": []
+}

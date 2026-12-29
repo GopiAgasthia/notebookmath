@@ -1,0 +1,46 @@
+{
+  "id": "phys-kinetic-energy",
+  "preset": "board",
+  "subject": "Physics",
+  "difficulty": "Foundation",
+  "title": "Kinetic Energy of a Moving Cart",
+  "summary": "Calculate translational kinetic energy with formula-before-substitution discipline.",
+  "problem": "Calculate the kinetic energy of a $2.5\\text{ kg}$ cart moving at $6\\text{ m/s}$.",
+  "given": [
+    "Mass: $m = 2.5\\text{ kg}$",
+    "Speed: $v = 6\\text{ m/s}$"
+  ],
+  "formulas": [
+    "K = \\frac{1}{2} m v^2"
+  ],
+  "steps": [
+    {
+      "align": "=",
+      "lhs": "K",
+      "rhs": "\\frac{1}{2} (2.5)(6)^2",
+      "note": "Substitute m and v"
+    },
+    {
+      "align": "=",
+      "lhs": "",
+      "rhs": "\\frac{1}{2} (2.5)(36)",
+      "note": "Square the speed"
+    },
+    {
+      "align": "=",
+      "lhs": "",
+      "rhs": "2.5 \\times 18",
+      "note": "Cancel factor of 2"
+    },
+    {
+      "align": "=",
+      "lhs": "",
+      "rhs": "45",
+      "note": "Multiply"
+    }
+  ],
+  "answer": "45",
+  "units": "J",
+  "domain": null,
+  "warnings": []
+}

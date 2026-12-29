@@ -1,0 +1,45 @@
+{
+  "id": "linalg-2x2-det-inverse",
+  "preset": "lecture",
+  "subject": "Linear Algebra",
+  "difficulty": "Foundation",
+  "title": "Determinant & Inverse of a 2×2 Matrix",
+  "summary": "Check invertibility using the determinant before constructing A⁻¹.",
+  "problem": "Find $A^{-1}$ for $A = \\begin{pmatrix} 4 & 7 \\\\ 2 & 6 \\end{pmatrix}$.",
+  "given": [
+    "$a = 4,\\; b = 7,\\; c = 2,\\; d = 6$"
+  ],
+  "formulas": [
+    "A^{-1} = \\frac{1}{ad - bc} \\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}"
+  ],
+  "steps": [
+    {
+      "align": "=",
+      "lhs": "\\det(A)",
+      "rhs": "(4)(6) - (7)(2)",
+      "note": "Compute ad - bc"
+    },
+    {
+      "align": "=",
+      "lhs": "",
+      "rhs": "24 - 14 = 10",
+      "note": "Nonzero, so inverse exists"
+    },
+    {
+      "align": "=",
+      "lhs": "A^{-1}",
+      "rhs": "\\frac{1}{10} \\begin{pmatrix} 6 & -7 \\\\ -2 & 4 \\end{pmatrix}",
+      "note": "Apply inverse formula"
+    },
+    {
+      "align": "=",
+      "lhs": "",
+      "rhs": "\\begin{pmatrix} 0.6 & -0.7 \\\\ -0.2 & 0.4 \\end{pmatrix}",
+      "note": "Distribute scalar"
+    }
+  ],
+  "answer": "\\begin{pmatrix} 0.6 & -0.7 \\\\ -0.2 & 0.4 \\end{pmatrix}",
+  "units": null,
+  "domain": "\\det(A) \\neq 0",
+  "warnings": []
+}

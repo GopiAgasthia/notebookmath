@@ -1,0 +1,170 @@
+/* Preset 3: Compact Scratchpad — tight high-signal layout for rapid problem sets and review */
+
+.sheet-surface.preset-scratchpad {
+  padding: 26px 30px 22px;
+  font-family: var(--font-ui);
+  color: hsl(220, 22%, 16%);
+  background: hsl(42, 42%, 98.8%);
+}
+
+.preset-scratchpad .sheet-header {
+  border-bottom: 1px dashed hsl(36, 16%, 72%);
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.preset-scratchpad .sheet-kicker {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  display: inline;
+  margin-right: 10px;
+}
+
+.preset-scratchpad .sheet-title {
+  margin: 0;
+  display: inline;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.preset-scratchpad .sheet-meta-right {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.preset-scratchpad .sheet-section {
+  margin-bottom: 12px;
+}
+
+.preset-scratchpad .section-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-ink);
+  margin-bottom: 4px;
+}
+
+.preset-scratchpad .problem-box {
+  font-size: 15px;
+  padding: 6px 10px;
+  background: hsl(38, 26%, 95%);
+  border-radius: 4px;
+  overflow-x: auto;
+}
+
+.preset-scratchpad .given-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+
+.preset-scratchpad .given-list li::before {
+  content: '· ';
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.preset-scratchpad .domain-note {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.preset-scratchpad .formula-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 6px 10px;
+  background: hsl(215, 42%, 96%);
+  border-radius: 4px;
+  font-size: 14px;
+  overflow-x: auto;
+}
+
+.preset-scratchpad .steps-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+
+.preset-scratchpad .steps-table td {
+  padding: 4px 3px;
+  vertical-align: middle;
+}
+
+.preset-scratchpad .col-num {
+  width: 22px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-muted);
+}
+
+.preset-scratchpad .col-lhs {
+  text-align: right;
+  padding-right: 4px;
+  white-space: nowrap;
+}
+
+.preset-scratchpad .col-op {
+  width: 22px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.preset-scratchpad .col-rhs {
+  text-align: left;
+  padding-left: 4px;
+}
+
+.preset-scratchpad .col-note {
+  width: 30%;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  text-align: right;
+  padding-left: 10px;
+}
+
+.preset-scratchpad .answer-section {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed hsl(36, 16%, 72%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.preset-scratchpad .answer-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: hsl(215, 58%, 94%);
+  border: 1.5px solid var(--accent-ink);
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+.preset-scratchpad .answer-units {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent-ink);
+}

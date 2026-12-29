@@ -1,0 +1,34 @@
+{
+  "id": "alg-completing-square",
+  "preset": "board",
+  "subject": "Algebra",
+  "difficulty": "Foundation",
+  "title": "Vertex Form by Completing the Square",
+  "summary": "Rewrite a quadratic function to reveal its vertex and minimum value.",
+  "problem": "f(x) = x^2 + 6x + 5",
+  "given": [
+    "Leading coefficient $a = 1$",
+    "Linear coefficient $b = 6$, half is $3$"
+  ],
+  "formulas": [
+    "x^2 + bx = \\left(x + \\frac{b}{2}\\right)^2 - \\left(\\frac{b}{2}\\right)^2"
+  ],
+  "steps": [
+    {
+      "align": "=",
+      "lhs": "f(x)",
+      "rhs": "(x^2 + 6x + 9) - 9 + 5",
+      "note": "Add and subtract (6/2)² = 9"
+    },
+    {
+      "align": "=",
+      "lhs": "",
+      "rhs": "(x + 3)^2 - 4",
+      "note": "Factor perfect square trinomial"
+    }
+  ],
+  "answer": "(x + 3)^2 - 4",
+  "units": null,
+  "domain": null,
+  "warnings": []
+}

@@ -1,0 +1,41 @@
+{
+  "id": "series-geometric-infinite",
+  "preset": "lecture",
+  "subject": "Series",
+  "difficulty": "Intermediate",
+  "title": "Infinite Geometric Series Convergence",
+  "summary": "Verify |r| < 1 before evaluating an infinite geometric sum.",
+  "problem": "\\sum_{n=0}^{\\infty} 3 \\left(\\frac{1}{2}\\right)^n",
+  "given": [
+    "First term: $a = 3$",
+    "Common ratio: $r = \\frac{1}{2}$",
+    "Convergence check: $|r| = \\frac{1}{2} < 1$"
+  ],
+  "formulas": [
+    "\\sum_{n=0}^{\\infty} a r^n = \\frac{a}{1 - r} \\quad (|r| < 1)"
+  ],
+  "steps": [
+    {
+      "align": "=",
+      "lhs": "S",
+      "rhs": "\\frac{3}{1 - \\frac{1}{2}}",
+      "note": "Substitute a and r"
+    },
+    {
+      "align": "=",
+      "lhs": "",
+      "rhs": "\\frac{3}{\\frac{1}{2}}",
+      "note": "Simplify denominator"
+    },
+    {
+      "align": "=",
+      "lhs": "",
+      "rhs": "6",
+      "note": "Multiply by reciprocal"
+    }
+  ],
+  "answer": "6",
+  "units": null,
+  "domain": "|r| < 1",
+  "warnings": []
+}

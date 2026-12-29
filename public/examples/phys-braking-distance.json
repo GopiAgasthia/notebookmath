@@ -1,0 +1,47 @@
+{
+  "id": "phys-braking-distance",
+  "preset": "board",
+  "subject": "Physics",
+  "difficulty": "Foundation",
+  "title": "Uniform Deceleration Braking Distance",
+  "summary": "Find stopping distance from initial speed and constant deceleration with SI units.",
+  "problem": "A car moving at $20\\text{ m/s}$ decelerates uniformly at $4\\text{ m/s}^2$ until it stops. Find the stopping distance.",
+  "given": [
+    "Initial velocity: $u = 20\\text{ m/s}$",
+    "Final velocity: $v = 0\\text{ m/s}$",
+    "Acceleration: $a = -4\\text{ m/s}^2$"
+  ],
+  "formulas": [
+    "v^2 = u^2 + 2as"
+  ],
+  "steps": [
+    {
+      "align": "=",
+      "lhs": "0^2",
+      "rhs": "20^2 + 2(-4)s",
+      "note": "Substitute known values"
+    },
+    {
+      "align": "=",
+      "lhs": "0",
+      "rhs": "400 - 8s",
+      "note": "Simplify arithmetic"
+    },
+    {
+      "align": "=",
+      "lhs": "8s",
+      "rhs": "400",
+      "note": "Isolate s term"
+    },
+    {
+      "align": "=",
+      "lhs": "s",
+      "rhs": "\\frac{400}{8} = 50",
+      "note": "Divide both sides by 8"
+    }
+  ],
+  "answer": "50",
+  "units": "m",
+  "domain": null,
+  "warnings": []
+}

@@ -1,0 +1,82 @@
+/* Print / PDF Stylesheet — Clean A4 & Letter output with predictable page breaks */
+
+@page {
+  margin: 14mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Hide all Studio UI chrome when printing */
+  .studio-header,
+  .studio-toolbar,
+  .mobile-pane-switch,
+  .editor-pane,
+  .lint-drawer,
+  .preview-status-bar,
+  .modal-backdrop,
+  .toast,
+  .no-print {
+    display: none !important;
+  }
+
+  .app-shell,
+  .studio-grid,
+  .preview-pane {
+    display: block !important;
+    min-height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #fff !important;
+    overflow: visible !important;
+  }
+
+  .paper-frame {
+    max-width: 100% !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    border: 0 !important;
+    margin: 0 !important;
+    background: #fff !important;
+  }
+
+  .sheet-surface {
+    background: #fff !important;
+    padding: 6mm 8mm !important;
+  }
+
+  .sheet-surface.preset-board {
+    padding-left: 14mm !important;
+  }
+
+  .sheet-surface.preset-board::before {
+    left: 8mm !important;
+  }
+
+  .sheet-section,
+  .problem-box,
+  .formula-box,
+  .answer-section,
+  .steps-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .answer-box,
+  .formula-box,
+  .problem-box {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .sheet-disclaimer {
+    margin-top: 12mm;
+    color: #555 !important;
+  }
+}

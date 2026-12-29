@@ -1,0 +1,46 @@
+{
+  "id": "linalg-dot-product-angle",
+  "preset": "lecture",
+  "subject": "Linear Algebra",
+  "difficulty": "Intermediate",
+  "title": "Angle Between Two Vectors",
+  "summary": "Use the dot product and Euclidean norms to find the angle between vectors in R².",
+  "problem": "Find the angle $\\theta$ between $\\mathbf{u} = (1, 1)$ and $\\mathbf{v} = (1, 0)$.",
+  "given": [
+    "$\\mathbf{u} = (1, 1)$",
+    "$\\mathbf{v} = (1, 0)$"
+  ],
+  "formulas": [
+    "\\cos\\theta = \\frac{\\mathbf{u} \\cdot \\mathbf{v}}{\\|\\mathbf{u}\\|\\,\\|\\mathbf{v}\\|}"
+  ],
+  "steps": [
+    {
+      "align": "=",
+      "lhs": "\\mathbf{u} \\cdot \\mathbf{v}",
+      "rhs": "(1)(1) + (1)(0) = 1",
+      "note": "Dot product"
+    },
+    {
+      "align": "=",
+      "lhs": "\\|\\mathbf{u}\\|,\\; \\|\\mathbf{v}\\|",
+      "rhs": "\\sqrt{2},\\; 1",
+      "note": "Compute magnitudes"
+    },
+    {
+      "align": "=",
+      "lhs": "\\cos\\theta",
+      "rhs": "\\frac{1}{\\sqrt{2}} = \\frac{\\sqrt{2}}{2}",
+      "note": "Rationalize denominator"
+    },
+    {
+      "align": "=",
+      "lhs": "\\theta",
+      "rhs": "\\frac{\\pi}{4}",
+      "note": "Inverse cosine"
+    }
+  ],
+  "answer": "\\frac{\\pi}{4} \\text{ rad } (45^\\circ)",
+  "units": null,
+  "domain": "0 \\le \\theta \\le \\pi",
+  "warnings": []
+}

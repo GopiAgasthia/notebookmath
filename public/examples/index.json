@@ -1,0 +1,164 @@
+[
+  {
+    "id": "calc-definite-integral",
+    "title": "Definite Integral of x²",
+    "subject": "Calculus",
+    "difficulty": "Foundation",
+    "preset": "board",
+    "file": "calc-definite-integral.json",
+    "summary": "Evaluate a basic definite integral using the power rule and fundamental theorem of calculus."
+  },
+  {
+    "id": "calc-integration-by-parts",
+    "title": "Integration by Parts: x eˣ",
+    "subject": "Calculus",
+    "difficulty": "Intermediate",
+    "preset": "lecture",
+    "file": "calc-integration-by-parts.json",
+    "summary": "Compute an antiderivative using LIATE choice for u and dv."
+  },
+  {
+    "id": "calc-lhopital-limit",
+    "title": "Limit of sin(x)/x at 0",
+    "subject": "Calculus",
+    "difficulty": "Intermediate",
+    "preset": "lecture",
+    "file": "calc-lhopital-limit.json",
+    "summary": "Resolve a 0/0 indeterminate form cleanly using L’Hôpital’s rule."
+  },
+  {
+    "id": "calc-chain-rule-ln",
+    "title": "Derivative of ln(sin x)",
+    "subject": "Calculus",
+    "difficulty": "Intermediate",
+    "preset": "scratchpad",
+    "file": "calc-chain-rule-ln.json",
+    "summary": "Differentiate a composite logarithmic-trigonometric function with explicit domain."
+  },
+  {
+    "id": "alg-quadratic-formula",
+    "title": "Quadratic Equation via Discriminant",
+    "subject": "Algebra",
+    "difficulty": "Foundation",
+    "preset": "board",
+    "file": "alg-quadratic-formula.json",
+    "summary": "Solve a quadratic equation systematically with explicit coefficients and discriminant."
+  },
+  {
+    "id": "alg-completing-square",
+    "title": "Vertex Form by Completing the Square",
+    "subject": "Algebra",
+    "difficulty": "Foundation",
+    "preset": "board",
+    "file": "alg-completing-square.json",
+    "summary": "Rewrite a quadratic function to reveal its vertex and minimum value."
+  },
+  {
+    "id": "alg-log-equation",
+    "title": "Solving a Logarithmic Equation",
+    "subject": "Algebra",
+    "difficulty": "Intermediate",
+    "preset": "board",
+    "file": "alg-log-equation.json",
+    "summary": "Combine logarithms using product rule and verify solutions against the domain."
+  },
+  {
+    "id": "phys-braking-distance",
+    "title": "Uniform Deceleration Braking Distance",
+    "subject": "Physics",
+    "difficulty": "Foundation",
+    "preset": "board",
+    "file": "phys-braking-distance.json",
+    "summary": "Find stopping distance from initial speed and constant deceleration with SI units."
+  },
+  {
+    "id": "phys-kinetic-energy",
+    "title": "Kinetic Energy of a Moving Cart",
+    "subject": "Physics",
+    "difficulty": "Foundation",
+    "preset": "board",
+    "file": "phys-kinetic-energy.json",
+    "summary": "Calculate translational kinetic energy with formula-before-substitution discipline."
+  },
+  {
+    "id": "phys-ohms-law-parallel",
+    "title": "Equivalent Resistance in Parallel",
+    "subject": "Physics",
+    "difficulty": "Foundation",
+    "preset": "scratchpad",
+    "file": "phys-ohms-law-parallel.json",
+    "summary": "Find total resistance and circuit current for two parallel resistors."
+  },
+  {
+    "id": "series-arithmetic-sum",
+    "title": "Sum of First n Natural Numbers",
+    "subject": "Series",
+    "difficulty": "Foundation",
+    "preset": "board",
+    "file": "series-arithmetic-sum.json",
+    "summary": "Evaluate a finite arithmetic summation using Gauss’s closed-form formula."
+  },
+  {
+    "id": "series-geometric-infinite",
+    "title": "Infinite Geometric Series Convergence",
+    "subject": "Series",
+    "difficulty": "Intermediate",
+    "preset": "lecture",
+    "file": "series-geometric-infinite.json",
+    "summary": "Verify |r| < 1 before evaluating an infinite geometric sum."
+  },
+  {
+    "id": "linalg-2x2-det-inverse",
+    "title": "Determinant & Inverse of a 2×2 Matrix",
+    "subject": "Linear Algebra",
+    "difficulty": "Foundation",
+    "preset": "lecture",
+    "file": "linalg-2x2-det-inverse.json",
+    "summary": "Check invertibility using the determinant before constructing A⁻¹."
+  },
+  {
+    "id": "linalg-dot-product-angle",
+    "title": "Angle Between Two Vectors",
+    "subject": "Linear Algebra",
+    "difficulty": "Intermediate",
+    "preset": "lecture",
+    "file": "linalg-dot-product-angle.json",
+    "summary": "Use the dot product and Euclidean norms to find the angle between vectors in R²."
+  },
+  {
+    "id": "trig-double-angle-proof",
+    "title": "Simplifying a Double-Angle Identity",
+    "subject": "Trigonometry",
+    "difficulty": "Intermediate",
+    "preset": "lecture",
+    "file": "trig-double-angle-proof.json",
+    "summary": "Reduce a trigonometric fraction cleanly using double-angle and Pythagorean identities."
+  },
+  {
+    "id": "prob-bayes-medical-test",
+    "title": "Bayes’ Theorem: Diagnostic Test",
+    "subject": "Probability",
+    "difficulty": "Advanced",
+    "preset": "board",
+    "file": "prob-bayes-medical-test.json",
+    "summary": "Compute posterior probability of a condition given a positive test result."
+  },
+  {
+    "id": "prob-binomial-expectation",
+    "title": "Binomial Mean & Variance",
+    "subject": "Probability",
+    "difficulty": "Foundation",
+    "preset": "scratchpad",
+    "file": "prob-binomial-expectation.json",
+    "summary": "Compute expected value and standard deviation for repeated independent Bernoulli trials."
+  },
+  {
+    "id": "ode-separable-growth",
+    "title": "Separable ODE: Exponential Growth",
+    "subject": "Differential Equations",
+    "difficulty": "Intermediate",
+    "preset": "lecture",
+    "file": "ode-separable-growth.json",
+    "summary": "Separate variables, integrate with explicit differentials, and apply initial condition."
+  }
+]

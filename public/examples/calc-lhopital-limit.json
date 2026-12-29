@@ -1,0 +1,40 @@
+{
+  "id": "calc-lhopital-limit",
+  "preset": "lecture",
+  "subject": "Calculus",
+  "difficulty": "Intermediate",
+  "title": "Limit of sin(x)/x at 0",
+  "summary": "Resolve a 0/0 indeterminate form cleanly using L’Hôpital’s rule.",
+  "problem": "\\lim_{x \\to 0} \\frac{\\sin x}{x}",
+  "given": [
+    "Direct substitution gives $\\frac{0}{0}$ (indeterminate form)",
+    "Both numerator and denominator are differentiable near $x = 0$"
+  ],
+  "formulas": [
+    "\\lim_{x \\to a} \\frac{f(x)}{g(x)} = \\lim_{x \\to a} \\frac{f'(x)}{g'(x)}"
+  ],
+  "steps": [
+    {
+      "align": "=",
+      "lhs": "L",
+      "rhs": "\\lim_{x \\to 0} \\frac{\\cos x}{1}",
+      "note": "Differentiate numerator and denominator"
+    },
+    {
+      "align": "=",
+      "lhs": "",
+      "rhs": "\\frac{\\cos 0}{1}",
+      "note": "Substitute x = 0"
+    },
+    {
+      "align": "=",
+      "lhs": "",
+      "rhs": "1",
+      "note": "Since cos(0) = 1"
+    }
+  ],
+  "answer": "1",
+  "units": null,
+  "domain": "x \\neq 0",
+  "warnings": []
+}

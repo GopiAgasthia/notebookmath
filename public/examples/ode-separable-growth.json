@@ -1,0 +1,52 @@
+{
+  "id": "ode-separable-growth",
+  "preset": "lecture",
+  "subject": "Differential Equations",
+  "difficulty": "Intermediate",
+  "title": "Separable ODE: Exponential Growth",
+  "summary": "Separate variables, integrate with explicit differentials, and apply initial condition.",
+  "problem": "Solve $\\frac{dy}{dt} = 3y$ given $y(0) = 5$.",
+  "given": [
+    "Differential equation: $\\frac{dy}{dt} = 3y$",
+    "Initial condition: $y(0) = 5$"
+  ],
+  "formulas": [
+    "\\int \\frac{1}{y} \\, dy = \\ln|y| + C"
+  ],
+  "steps": [
+    {
+      "align": "=",
+      "lhs": "\\frac{1}{y} \\, dy",
+      "rhs": "3 \\, dt",
+      "note": "Separate variables (y ≠ 0)"
+    },
+    {
+      "align": "=",
+      "lhs": "\\int \\frac{1}{y} \\, dy",
+      "rhs": "\\int 3 \\, dt",
+      "note": "Integrate both sides"
+    },
+    {
+      "align": "=",
+      "lhs": "\\ln|y|",
+      "rhs": "3t + C_1",
+      "note": "Antiderivatives"
+    },
+    {
+      "align": "=",
+      "lhs": "y(t)",
+      "rhs": "C e^{3t}",
+      "note": "Exponentiate with C = ±e^{C_1}"
+    },
+    {
+      "align": "=",
+      "lhs": "5",
+      "rhs": "C e^{0} \\implies C = 5",
+      "note": "Apply initial condition y(0) = 5"
+    }
+  ],
+  "answer": "y(t) = 5 e^{3t}",
+  "units": null,
+  "domain": "y > 0",
+  "warnings": []
+}

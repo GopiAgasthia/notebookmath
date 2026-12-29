@@ -1,0 +1,47 @@
+{
+  "id": "prob-bayes-medical-test",
+  "preset": "board",
+  "subject": "Probability",
+  "difficulty": "Advanced",
+  "title": "Bayes’ Theorem: Diagnostic Test",
+  "summary": "Compute posterior probability of a condition given a positive test result.",
+  "problem": "A disease affects $1\\%$ of people. A test has $99\\%$ sensitivity and $5\\%$ false-positive rate. Find $P(D \\mid +)$.",
+  "given": [
+    "$P(D) = 0.01$, so $P(D^c) = 0.99$",
+    "$P(+ \\mid D) = 0.99$",
+    "$P(+ \\mid D^c) = 0.05$"
+  ],
+  "formulas": [
+    "P(D \\mid +) = \\frac{P(+ \\mid D) P(D)}{P(+ \\mid D)P(D) + P(+ \\mid D^c)P(D^c)}"
+  ],
+  "steps": [
+    {
+      "align": "=",
+      "lhs": "P(+)",
+      "rhs": "(0.99)(0.01) + (0.05)(0.99)",
+      "note": "Law of total probability"
+    },
+    {
+      "align": "=",
+      "lhs": "",
+      "rhs": "0.0099 + 0.0495 = 0.0594",
+      "note": "Sum joint probabilities"
+    },
+    {
+      "align": "=",
+      "lhs": "P(D \\mid +)",
+      "rhs": "\\frac{0.0099}{0.0594}",
+      "note": "Substitute into Bayes rule"
+    },
+    {
+      "align": "≈",
+      "lhs": "",
+      "rhs": "0.1667",
+      "note": "About 16.7% (base-rate effect)"
+    }
+  ],
+  "answer": "\\frac{1}{6} \\approx 16.7\\%",
+  "units": null,
+  "domain": null,
+  "warnings": []
+}

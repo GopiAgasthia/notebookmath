@@ -1,0 +1,51 @@
+{
+  "id": "alg-log-equation",
+  "preset": "board",
+  "subject": "Algebra",
+  "difficulty": "Intermediate",
+  "title": "Solving a Logarithmic Equation",
+  "summary": "Combine logarithms using product rule and verify solutions against the domain.",
+  "problem": "\\log_2(x) + \\log_2(x - 2) = 3",
+  "given": [
+    "Domain requires $x > 0$ and $x - 2 > 0$"
+  ],
+  "formulas": [
+    "\\log_b(M) + \\log_b(N) = \\log_b(MN)"
+  ],
+  "steps": [
+    {
+      "align": "=",
+      "lhs": "\\log_2[x(x - 2)]",
+      "rhs": "3",
+      "note": "Combine logarithms"
+    },
+    {
+      "align": "=",
+      "lhs": "x(x - 2)",
+      "rhs": "2^3",
+      "note": "Convert to exponential form"
+    },
+    {
+      "align": "=",
+      "lhs": "x^2 - 2x - 8",
+      "rhs": "0",
+      "note": "Expand and rearrange"
+    },
+    {
+      "align": "=",
+      "lhs": "(x - 4)(x + 2)",
+      "rhs": "0",
+      "note": "Factor quadratic"
+    },
+    {
+      "align": "=",
+      "lhs": "x",
+      "rhs": "4",
+      "note": "Reject x = -2 (outside domain)"
+    }
+  ],
+  "answer": "x = 4",
+  "units": null,
+  "domain": "x > 2",
+  "warnings": []
+}

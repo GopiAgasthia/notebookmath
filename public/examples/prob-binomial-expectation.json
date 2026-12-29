@@ -1,0 +1,36 @@
+{
+  "id": "prob-binomial-expectation",
+  "preset": "scratchpad",
+  "subject": "Probability",
+  "difficulty": "Foundation",
+  "title": "Binomial Mean & Variance",
+  "summary": "Compute expected value and standard deviation for repeated independent Bernoulli trials.",
+  "problem": "For $X \\sim \\text{Binomial}(n=20,\\; p=0.25)$, find $\\mathbb{E}[X]$ and $\\text{Var}(X)$.",
+  "given": [
+    "$n = 20$ trials",
+    "$p = 0.25$",
+    "$1 - p = 0.75$"
+  ],
+  "formulas": [
+    "\\mathbb{E}[X] = np",
+    "\\text{Var}(X) = np(1-p)"
+  ],
+  "steps": [
+    {
+      "align": "=",
+      "lhs": "\\mathbb{E}[X]",
+      "rhs": "20(0.25) = 5",
+      "note": "Compute mean"
+    },
+    {
+      "align": "=",
+      "lhs": "\\text{Var}(X)",
+      "rhs": "20(0.25)(0.75) = 3.75",
+      "note": "Compute variance"
+    }
+  ],
+  "answer": "\\mathbb{E}[X]=5,\\; \\text{Var}(X)=3.75",
+  "units": null,
+  "domain": null,
+  "warnings": []
+}

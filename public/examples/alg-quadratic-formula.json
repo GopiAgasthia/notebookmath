@@ -1,0 +1,54 @@
+{
+  "id": "alg-quadratic-formula",
+  "preset": "board",
+  "subject": "Algebra",
+  "difficulty": "Foundation",
+  "title": "Quadratic Equation via Discriminant",
+  "summary": "Solve a quadratic equation systematically with explicit coefficients and discriminant.",
+  "problem": "2x^2 - 5x - 3 = 0",
+  "given": [
+    "$a = 2$",
+    "$b = -5$",
+    "$c = -3$"
+  ],
+  "formulas": [
+    "x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}",
+    "\\Delta = b^2 - 4ac"
+  ],
+  "steps": [
+    {
+      "align": "=",
+      "lhs": "\\Delta",
+      "rhs": "(-5)^2 - 4(2)(-3)",
+      "note": "Compute discriminant"
+    },
+    {
+      "align": "=",
+      "lhs": "",
+      "rhs": "25 + 24 = 49",
+      "note": "Two distinct real roots"
+    },
+    {
+      "align": "=",
+      "lhs": "x",
+      "rhs": "\\frac{5 \\pm \\sqrt{49}}{2(2)}",
+      "note": "Substitute into formula"
+    },
+    {
+      "align": "=",
+      "lhs": "",
+      "rhs": "\\frac{5 \\pm 7}{4}",
+      "note": "Evaluate square root"
+    },
+    {
+      "align": "=",
+      "lhs": "x_1, x_2",
+      "rhs": "3,\\; -\\frac{1}{2}",
+      "note": "Split positive and negative cases"
+    }
+  ],
+  "answer": "x = 3 \\text{ or } x = -\\frac{1}{2}",
+  "units": null,
+  "domain": null,
+  "warnings": []
+}

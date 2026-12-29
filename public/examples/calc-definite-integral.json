@@ -1,0 +1,47 @@
+{
+  "id": "calc-definite-integral",
+  "preset": "board",
+  "subject": "Calculus",
+  "difficulty": "Foundation",
+  "title": "Definite Integral of x²",
+  "summary": "Evaluate a basic definite integral using the power rule and fundamental theorem of calculus.",
+  "problem": "\\int_0^1 x^2 \\, dx",
+  "given": [
+    "Lower limit: $a = 0$",
+    "Upper limit: $b = 1$",
+    "Integrand: $f(x) = x^2$"
+  ],
+  "formulas": [
+    "\\int_a^b x^n \\, dx = \\left[\\frac{x^{n+1}}{n+1}\\right]_a^b \\quad (n \\neq -1)"
+  ],
+  "steps": [
+    {
+      "align": "=",
+      "lhs": "I",
+      "rhs": "\\left[\\frac{x^3}{3}\\right]_0^1",
+      "note": "Apply power rule"
+    },
+    {
+      "align": "=",
+      "lhs": "",
+      "rhs": "\\frac{1^3}{3} - \\frac{0^3}{3}",
+      "note": "Substitute upper and lower limits"
+    },
+    {
+      "align": "=",
+      "lhs": "",
+      "rhs": "\\frac{1}{3} - 0",
+      "note": "Evaluate cubes"
+    },
+    {
+      "align": "=",
+      "lhs": "",
+      "rhs": "\\frac{1}{3}",
+      "note": "Simplify"
+    }
+  ],
+  "answer": "\\frac{1}{3}",
+  "units": null,
+  "domain": null,
+  "warnings": []
+}

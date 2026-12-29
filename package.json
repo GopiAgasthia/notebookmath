@@ -1,0 +1,23 @@
+{
+  "name": "notebookmath",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Human-style math formatter and study-sheet studio. Zero-cost static app for Cloudflare Pages.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "katex": "^0.16.21"
+  },
+  "devDependencies": {
+    "@types/katex": "^0.16.7",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "vitest": "^2.1.8"
+  }
+}

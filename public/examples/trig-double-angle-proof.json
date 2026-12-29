@@ -1,0 +1,40 @@
+{
+  "id": "trig-double-angle-proof",
+  "preset": "lecture",
+  "subject": "Trigonometry",
+  "difficulty": "Intermediate",
+  "title": "Simplifying a Double-Angle Identity",
+  "summary": "Reduce a trigonometric fraction cleanly using double-angle and Pythagorean identities.",
+  "problem": "\\frac{1 - \\cos 2x}{\\sin 2x}",
+  "given": [
+    "Expression is defined when $\\sin 2x \\neq 0$"
+  ],
+  "formulas": [
+    "1 - \\cos 2x = 2\\sin^2 x",
+    "\\sin 2x = 2\\sin x\\cos x"
+  ],
+  "steps": [
+    {
+      "align": "=",
+      "lhs": "\\text{Expr}",
+      "rhs": "\\frac{2\\sin^2 x}{2\\sin x \\cos x}",
+      "note": "Apply double-angle identities"
+    },
+    {
+      "align": "=",
+      "lhs": "",
+      "rhs": "\\frac{\\sin x}{\\cos x}",
+      "note": "Cancel common 2 sin(x)"
+    },
+    {
+      "align": "=",
+      "lhs": "",
+      "rhs": "\\tan x",
+      "note": "Quotient identity"
+    }
+  ],
+  "answer": "\\tan x",
+  "units": null,
+  "domain": "\\sin 2x \\neq 0",
+  "warnings": []
+}
