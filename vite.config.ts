@@ -14,6 +14,14 @@ export default defineConfig({
               name: 'katex',
               test: /[\\/]node_modules[\\/]katex[\\/]/,
             },
+            {
+              name: 'three',
+              test: /[\\/]node_modules[\\/]three[\\/]/,
+            },
+            {
+              name: 'gsap',
+              test: /[\\/]node_modules[\\/]gsap[\\/]/,
+            },
           ],
         },
       },

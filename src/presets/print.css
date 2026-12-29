@@ -1,4 +1,4 @@
-/* Print / PDF Stylesheet — Clean A4 & Letter output with predictable page breaks */
+/* Print / PDF Stylesheet — Clean A4 & Letter output, zero dark shell leakage */
 
 @page {
   margin: 14mm;
@@ -11,30 +11,42 @@
     color: #000 !important;
     margin: 0 !important;
     padding: 0 !important;
+    color-scheme: only light !important;
   }
 
-  /* Hide all Studio UI chrome when printing */
-  .studio-header,
-  .studio-toolbar,
+  .math-field-canvas,
+  .scroll-progress-bar,
+  .top-nav,
+  .stage-hero,
+  .workbench-toolbar,
   .mobile-pane-switch,
   .editor-pane,
   .lint-drawer,
   .preview-status-bar,
-  .modal-backdrop,
+  .studio-below-fold,
+  .export-dialog,
   .toast,
   .no-print {
     display: none !important;
   }
 
   .app-shell,
-  .studio-grid,
-  .preview-pane {
+  .studio-main,
+  .workbench-shell,
+  .workbench-grid,
+  .preview-pane,
+  .paper-stage-wrap {
     display: block !important;
     min-height: auto !important;
     padding: 0 !important;
     margin: 0 !important;
     background: #fff !important;
     overflow: visible !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    transform: none !important;
+    perspective: none !important;
   }
 
   .paper-frame {
@@ -44,6 +56,7 @@
     border: 0 !important;
     margin: 0 !important;
     background: #fff !important;
+    transform: none !important;
   }
 
   .sheet-surface {
