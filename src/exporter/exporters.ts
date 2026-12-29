@@ -1,4 +1,5 @@
 import type { AlignmentOperator, NotebookDocument } from '../types';
+import { sanitizeDocument } from '../parser/parser';
 
 function alignToLatex(op: AlignmentOperator): string {
   switch (op) {
@@ -218,8 +219,10 @@ export function encodeDocumentToHash(doc: NotebookDocument): string {
   return `#sheet=${b64}`;
 }
 
+const MAX_HASH_LENGTH = 131_072;
+
 export function decodeDocumentFromHash(hash: string): NotebookDocument | null {
-  if (!hash || !hash.startsWith('#sheet=')) return null;
+  if (!hash || !hash.startsWith('#sheet=') || hash.length > MAX_HASH_LENGTH) return null;
   try {
     const b64url = hash.slice('#sheet='.length);
     const b64 = b64url.replace(/-/g, '+').replace(/_/g, '/');
@@ -230,22 +233,26 @@ export function decodeDocumentFromHash(hash: string): NotebookDocument | null {
       bytes[i] = binary.charCodeAt(i);
     }
     const json = new TextDecoder().decode(bytes);
-    const parsed = JSON.parse(json) as NotebookDocument;
-    if (parsed && typeof parsed.title === 'string' && Array.isArray(parsed.steps)) {
-      return {
-        ...parsed,
-        units: parsed.units ?? null,
-        warnings: parsed.warnings ?? [],
-        given: parsed.given ?? [],
-        formulas: parsed.formulas ?? [],
-      };
-    }
+    const parsed = JSON.parse(json) as unknown;
+    return sanitizeDocument(parsed, 'board');
   } catch {
     return null;
   }
-  return null;
 }
 
+const LATEX_ESCAPE_MAP: Record<string, string> = {
+  '\\': '\\textbackslash{}',
+  '{': '\\{',
+  '}': '\\}',
+  '$': '\\$',
+  '%': '\\%',
+  '&': '\\&',
+  '#': '\\#',
+  '_': '\\_',
+  '^': '\\textasciicircum{}',
+  '~': '\\textasciitilde{}',
+};
+
 function escapeLatexText(text: string): string {
-  return text.replace(/([%&#_])/g, '\\$1');
+  return text.replace(/[\\{}$%&#_^~]/g, (ch) => LATEX_ESCAPE_MAP[ch] ?? ch);
 }

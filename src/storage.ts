@@ -1,4 +1,5 @@
 import type { NotebookDocument, PaperSize, PresetId } from './types';
+import { sanitizeDocument } from './parser/parser';
 
 const DRAFTS_KEY = 'notebookmath.drafts.v1';
 const SETTINGS_KEY = 'notebookmath.settings.v1';
@@ -25,7 +26,9 @@ export function loadDrafts(): NotebookDocument[] {
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
-    return parsed as NotebookDocument[];
+    return parsed
+      .map((item) => sanitizeDocument(item))
+      .filter((doc): doc is NotebookDocument => doc !== null);
   } catch {
     return [];
   }

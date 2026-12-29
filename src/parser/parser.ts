@@ -229,6 +229,73 @@ export function createEmptyDocument(preset: PresetId = 'board'): NotebookDocumen
   };
 }
 
+const VALID_PRESETS = new Set<PresetId>(['board', 'lecture', 'scratchpad']);
+const VALID_ALIGN_OPS = new Set<AlignmentOperator>(['=', '≈', '≤', '≥', '<', '>', '→', '⇒', '⟺', '']);
+const VALID_DIFFICULTIES = new Set(['Foundation', 'Intermediate', 'Advanced']);
+
+/**
+ * Validates and normalizes untrusted JSON into a safe NotebookDocument.
+ * Drops non-string array entries, coerces step fields, and allowlists enum values
+ * to prevent prototype pollution, type errors, or attribute injection.
+ */
+export function sanitizeDocument(raw: unknown, fallbackPreset: PresetId = 'board'): NotebookDocument | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const parsed = raw as Record<string, unknown>;
+  if (
+    typeof parsed.problem !== 'string' &&
+    !Array.isArray(parsed.steps) &&
+    typeof parsed.title !== 'string'
+  ) {
+    return null;
+  }
+
+  const preset: PresetId =
+    typeof parsed.preset === 'string' && VALID_PRESETS.has(parsed.preset as PresetId)
+      ? (parsed.preset as PresetId)
+      : fallbackPreset;
+
+  const difficulty =
+    typeof parsed.difficulty === 'string' && VALID_DIFFICULTIES.has(parsed.difficulty)
+      ? (parsed.difficulty as NotebookDocument['difficulty'])
+      : undefined;
+
+  const steps: StepItem[] = Array.isArray(parsed.steps)
+    ? parsed.steps
+        .filter((s): s is Record<string, unknown> => Boolean(s) && typeof s === 'object' && !Array.isArray(s))
+        .map((s) => ({
+          align:
+            typeof s.align === 'string' && VALID_ALIGN_OPS.has(s.align as AlignmentOperator)
+              ? (s.align as AlignmentOperator)
+              : '=',
+          lhs: typeof s.lhs === 'string' ? s.lhs : s.lhs != null ? String(s.lhs) : '',
+          rhs: typeof s.rhs === 'string' ? s.rhs : s.rhs != null ? String(s.rhs) : '',
+          note: typeof s.note === 'string' ? s.note : s.note != null ? String(s.note) : '',
+        }))
+    : [];
+
+  return {
+    id:
+      typeof parsed.id === 'string' && parsed.id.trim()
+        ? parsed.id.trim().slice(0, 128)
+        : `sheet-${Date.now().toString(36)}`,
+    preset,
+    title: typeof parsed.title === 'string' ? parsed.title : 'Imported Sheet',
+    subject: typeof parsed.subject === 'string' ? parsed.subject : undefined,
+    difficulty,
+    problem: typeof parsed.problem === 'string' ? parsed.problem : '',
+    given: Array.isArray(parsed.given) ? parsed.given.filter((g): g is string => typeof g === 'string' && g.length > 0) : [],
+    formulas: Array.isArray(parsed.formulas)
+      ? parsed.formulas.filter((f): f is string => typeof f === 'string' && f.length > 0)
+      : [],
+    steps,
+    answer: typeof parsed.answer === 'string' ? parsed.answer : '',
+    units: typeof parsed.units === 'string' ? parsed.units : null,
+    domain: typeof parsed.domain === 'string' ? parsed.domain : null,
+    warnings: [],
+    updatedAt: typeof parsed.updatedAt === 'string' ? parsed.updatedAt : new Date().toISOString(),
+  };
+}
+
 export function parseDocumentInput(rawInput: string, preset: PresetId = 'board'): ParseResult {
   const trimmed = rawInput.trim();
   const diagnostics: ParseDiagnostic[] = [];
@@ -244,34 +311,9 @@ export function parseDocumentInput(rawInput: string, preset: PresetId = 'board')
   // 1. Try JSON NotebookDocument directly
   if (trimmed.startsWith('{') && trimmed.endsWith('}')) {
     try {
-      const parsed = JSON.parse(trimmed) as Partial<NotebookDocument>;
-      if (parsed && (typeof parsed.problem === 'string' || Array.isArray(parsed.steps) || typeof parsed.title === 'string')) {
-        const doc: NotebookDocument = {
-          id: typeof parsed.id === 'string' && parsed.id ? parsed.id : `sheet-${Date.now().toString(36)}`,
-          preset: parsed.preset === 'board' || parsed.preset === 'lecture' || parsed.preset === 'scratchpad' ? parsed.preset : preset,
-          title: typeof parsed.title === 'string' ? parsed.title : 'Imported Sheet',
-          subject: typeof parsed.subject === 'string' ? parsed.subject : undefined,
-          difficulty:
-            parsed.difficulty === 'Foundation' || parsed.difficulty === 'Intermediate' || parsed.difficulty === 'Advanced'
-              ? parsed.difficulty
-              : undefined,
-          problem: typeof parsed.problem === 'string' ? parsed.problem : '',
-          given: Array.isArray(parsed.given) ? parsed.given.map(String).filter(Boolean) : [],
-          formulas: Array.isArray(parsed.formulas) ? parsed.formulas.map(String).filter(Boolean) : [],
-          steps: Array.isArray(parsed.steps)
-            ? parsed.steps.map((s) => ({
-                align: (s?.align ?? '=') as AlignmentOperator,
-                lhs: String(s?.lhs ?? ''),
-                rhs: String(s?.rhs ?? ''),
-                note: String(s?.note ?? ''),
-              }))
-            : [],
-          answer: typeof parsed.answer === 'string' ? parsed.answer : '',
-          units: parsed.units === null || parsed.units === undefined ? null : String(parsed.units),
-          domain: typeof parsed.domain === 'string' ? parsed.domain : null,
-          warnings: Array.isArray(parsed.warnings) ? parsed.warnings : [],
-          updatedAt: new Date().toISOString(),
-        };
+      const parsed = JSON.parse(trimmed) as unknown;
+      const doc = sanitizeDocument(parsed, preset);
+      if (doc) {
         return { document: doc, diagnostics, sourceFormat: 'json' };
       }
     } catch {

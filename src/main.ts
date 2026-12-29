@@ -1244,6 +1244,10 @@ function bindEvents(): void {
     document.getElementById('export-import-json-input')?.addEventListener('change', async (e) => {
       const file = (e.target as HTMLInputElement).files?.[0];
       if (!file) return;
+      if (file.size > 1_048_576) {
+        showToast('JSON file exceeds 1 MB limit');
+        return;
+      }
       try {
         const text = await file.text();
         const parsed = parseDocumentInput(text, state.doc.preset);
@@ -1264,6 +1268,14 @@ function bindEvents(): void {
     });
   }
 }
+
+// Keyboard accessibility: close export modal with Escape
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && state.exportModalOpen) {
+    state.exportModalOpen = false;
+    renderApp();
+  }
+});
 
 // Initial boot
 renderApp();
