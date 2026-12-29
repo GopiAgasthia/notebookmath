@@ -1,4 +1,5 @@
 import type { LintWarning, NotebookDocument, StepItem } from '../types';
+import { convertExpToPower } from '../utils/mathFormat';
 
 function countBraces(expr: string): { open: number; close: number } {
   let open = 0;
@@ -15,8 +16,8 @@ function countBraces(expr: string): { open: number; close: number } {
 }
 
 function replaceBareMathFunctions(expr: string): string {
-  // Replace bare sin/cos/tan/sec/csc/cot/ln/log/lim/exp not preceded by backslash or letter
-  return expr.replace(/(?<![\\a-zA-Z])(sin|cos|tan|sec|csc|cot|arcsin|arccos|arctan|ln|log|lim|exp)(?=\s*[\(\^_a-zA-Z0-9])/g, '\\$1');
+  // Replace bare sin/cos/tan/sec/csc/cot/ln/log/lim not preceded by backslash or letter
+  return expr.replace(/(?<![\\a-zA-Z])(sin|cos|tan|sec|csc|cot|arcsin|arccos|arctan|ln|log|lim)(?=\s*[\(\^_a-zA-Z0-9])/g, '\\$1');
 }
 
 function findAmbiguousSlash(expr: string): RegExpMatchArray | null {
@@ -322,6 +323,25 @@ export function lintDocument(doc: NotebookDocument): LintWarning[] {
             };
           }),
         }),
+      },
+    });
+  }
+
+  // 11. Prefer e^{...} superscript notation over \exp(...) / exp(...)
+  const expFields = fieldsToScan.filter(
+    (item) => item.text && convertExpToPower(item.text) !== item.text
+  );
+  if (expFields.length > 0) {
+    warnings.push({
+      id: nextId('prefer-exp-power'),
+      rule: 'prefer-exp-power',
+      severity: 'info',
+      field: expFields[0].field,
+      message: `Found \\exp(…) notation in ${expFields.length} field(s). Convert to e^{…} superscript notation for notebook-style readability.`,
+      snippet: expFields[0].text,
+      fix: {
+        label: 'Convert \\exp(…) to e^{…}',
+        apply: (d) => mapAllExprs(d, convertExpToPower),
       },
     });
   }

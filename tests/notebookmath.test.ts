@@ -8,6 +8,8 @@ import {
   exportToLatex,
   exportToMarkdown,
 } from '../src/exporter/exporters';
+import { convertExpToPower } from '../src/utils/mathFormat';
+import { renderMathHtml } from '../src/utils/katexRender';
 
 describe('Delimiter Normalizer', () => {
   it('converts \\[...\\] and \\(...\\) cleanly with no warnings when balanced', () => {
@@ -212,3 +214,43 @@ Answer: \\frac{1}{3}`;
     expect(md).not.toContain('$$\nA car moving');
   });
 });
+
+describe('Exponential superscript conversion', () => {
+  it('converts \\exp\\left(...\\right), \\exp(...), and bare exp(...) to e^{...}', () => {
+    expect(convertExpToPower('\\frac{1}{2b} \\exp\\left(-\\frac{|x - \\mu|}{b}\\right)')).toBe(
+      '\\frac{1}{2b} e^{-\\frac{|x - \\mu|}{b}}'
+    );
+    expect(convertExpToPower('\\exp(-\\frac{5}{13})')).toBe('e^{-\\frac{5}{13}}');
+    expect(convertExpToPower('exp((x-1)^2) + \\exp\\!(-x)')).toBe('e^{(x-1)^2} + e^{-x}');
+    expect(convertExpToPower('\\exp(\\exp(x))')).toBe('e^{e^{x}}');
+  });
+
+  it('preserves unrelated words, superscripted \\exp^2, and unbalanced delimiters', () => {
+    expect(convertExpToPower('expected(x)')).toBe('expected(x)');
+    expect(convertExpToPower('\\exp^2(x)')).toBe('\\exp^2(x)');
+    expect(convertExpToPower('\\exp(x + 1')).toBe('\\exp(x + 1');
+    expect(convertExpToPower('\\text{exp}(x)')).toBe('\\text{exp}(x)');
+  });
+
+  it('renders \\exp(...) as superscript e in KaTeX output', () => {
+    const html = renderMathHtml('\\frac{5}{26} \\exp\\left(-\\frac{5}{13}\\right)');
+    expect(html).not.toContain('>exp<');
+    expect(html).toContain('<msup>');
+  });
+
+  it('flags \\exp(...) in the linter and fixes it cleanly without triggering bare-function-name', () => {
+    const parsed = parseDocumentInput(
+      'Problem: f(x) = exp(-x)\nAnswer: \\frac{5}{26} \\exp\\left(-\\frac{5}{13}\\right)',
+      'lecture'
+    );
+    const warnings = lintDocument(parsed.document);
+    expect(warnings.some((w) => w.rule === 'bare-function-name')).toBe(false);
+    const expWarn = warnings.find((w) => w.rule === 'prefer-exp-power');
+    expect(expWarn).toBeDefined();
+    const fixed = expWarn!.fix!.apply(parsed.document);
+    expect(fixed.problem).toBe('f(x) = e^{-x}');
+    expect(fixed.answer).toBe('\\frac{5}{26} e^{-\\frac{5}{13}}');
+    expect(lintDocument(fixed).some((w) => w.rule === 'prefer-exp-power')).toBe(false);
+  });
+});
+

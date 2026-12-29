@@ -1,4 +1,5 @@
 import katex from 'katex';
+import { convertExpToPower } from './mathFormat';
 
 export function escapeHtml(input: string): string {
   return input
@@ -10,7 +11,7 @@ export function escapeHtml(input: string): string {
 }
 
 export function renderMathHtml(expr: string, displayMode = false): string {
-  const clean = expr.trim();
+  const clean = convertExpToPower(expr.trim());
   if (!clean) return '';
   try {
     return katex.renderToString(clean, {

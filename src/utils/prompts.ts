@@ -20,7 +20,7 @@ Rules:
 1. Always include explicit headings: Title:, Problem:, Given:, Formula:, Steps:, Answer:, Units: (use "none" if dimensionless), Domain: (if any division, radical, or log appears).
 2. Use standard LaTeX with \\frac{a}{b} instead of ambiguous inline "/".
 3. Always write differentials (dx, dt, du) on every integral and explicit lower/upper bounds on every summation.
-4. Use \\sin, \\cos, \\ln, \\log with backslashes.
+4. Use \\sin, \\cos, \\ln, \\log with backslashes, and write exponentials as e^{...} instead of \\exp(...).
 5. Format every line in Steps as: LHS = RHS // short justification.
 6. Put the final result alone under Answer: (no prose sentence).
 
@@ -38,6 +38,7 @@ Formatting rules:
 - Output sections: Title:, Problem:, Given:, Domain:, Formula:, Steps:, Answer:, Units:.
 - State all assumptions and domain restrictions explicitly under Domain:.
 - Never omit differentials, integration constants (+ C), limits of integration, or summation indices.
+- Write exponentials as e^{...} instead of \\exp(...).
 - Write each step on its own line as: LHS = RHS // theorem, rule, or algebraic justification.
 - Use \\implies or \\iff where logical equivalence is clearer than "=".
 - Output a JSON block matching { id, preset: "lecture", title, problem, given, formulas, steps: [{ align, lhs, rhs, note }], answer, units, domain, warnings: [] } if requested.
@@ -55,7 +56,7 @@ Problem:
 Requirements:
 - Keep headings: Problem:, Formula:, Steps:, Answer:.
 - One algebraic move per line in Steps: LHS = RHS // brief note.
-- No ambiguous inline "/" — always use \\frac{num}{den}.
+- No ambiguous inline "/" — always use \\frac{num}{den}, and write exponentials as e^{...} instead of \\exp(...).
 - Include differentials (dx/dt) and summation bounds.
 - Keep final answer clean and exact under Answer:.
 
